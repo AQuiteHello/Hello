@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Borrowed Lines</title>
+<meta name="description" content="A small letter, written entirely in lines from real books.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Borrowed Lines">
+<meta property="og:description" content="A small letter, written entirely in lines from real books.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1E1631">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400;1,500&family=Nanum+Pen+Script&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
+<style>
+@property --mx { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --my { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+/* ============ TOKENS ============ */
+:root{
+  color-scheme: dark;
+  --room-top:#1E1631; --room-mid:#33234F; --room-low:#4A2C55;
+  --rose:#F2B6C6; --apricot:#FFC9A6; --lilac:#C8B8F2;
+  --paper:#FDF7F3; --paper-edge:#EADCD5;
+  --ink:#2B2238; --ink-soft:rgba(43,34,56,.66); --ink-ctx:rgba(43,34,56,.5);
+  --pencil:#5560A8; --marker:rgba(255,172,148,.6);
+  --ui:#F6EDF2; --ui-soft:rgba(246,237,242,.68);
+  --plum:#A9507A; --violet:#7B62C4;
+  --font-display:'Cormorant Garamond', Cormorant, Garamond, 'Times New Roman', serif;
+  --font-body:'Spectral', Georgia, 'Times New Roman', serif;
+  --font-hand:'Nanum Pen Script', 'Nanum Pen', 'Caveat', 'Bradley Hand', 'Segoe Print', cursive;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .28  0 0 0 0 .34  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --room-top:#170F27; --paper:#F8F0EB; --paper-edge:#E3D3CC; }
+}
+:root[data-theme="dark"]{ --room-top:#170F27; --paper:#F8F0EB; --paper-edge:#E3D3CC; }
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-body);color:var(--ui);background:var(--room-top);overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--apricot);outline-offset:3px;border-radius:6px}
+
+/* ============ THE ROOM ============ */
+.sky{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,var(--room-top) 0%,var(--room-mid) 58%,var(--room-low) 100%)}
+.sky::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-28%;height:70%;background:radial-gradient(50% 60% at 50% 100%,rgba(255,176,158,.3),transparent 70%)}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;will-change:transform;animation:drift 26s ease-in-out infinite alternate}
+.o1{width:52vmax;height:52vmax;left:-16vmax;top:-14vmax;background:radial-gradient(circle,#F2A7C3,transparent 65%)}
+.o2{width:46vmax;height:46vmax;right:-18vmax;top:4vh;background:radial-gradient(circle,#A996F0,transparent 65%);animation-duration:32s}
+.o3{width:42vmax;height:42vmax;left:28%;bottom:-24vmax;background:radial-gradient(circle,#FFBF96,transparent 65%);animation-duration:38s}
+@keyframes drift{to{transform:translate3d(4vmax,3vmax,0) scale(1.08)}}
+.stars{position:absolute;inset:0;opacity:.75;animation:twinkle 7s ease-in-out infinite alternate;background-image:
+  radial-gradient(1.3px 1.3px at 8% 14%,#fff,transparent),radial-gradient(1px 1px at 18% 38%,#fff,transparent),
+  radial-gradient(1.5px 1.5px at 27% 9%,#fff,transparent),radial-gradient(1px 1px at 36% 26%,#fff,transparent),
+  radial-gradient(1.2px 1.2px at 47% 6%,#fff,transparent),radial-gradient(1px 1px at 58% 19%,#fff,transparent),
+  radial-gradient(1.6px 1.6px at 66% 8%,#fff,transparent),radial-gradient(1px 1px at 74% 31%,#fff,transparent),
+  radial-gradient(1.3px 1.3px at 83% 12%,#fff,transparent),radial-gradient(1px 1px at 92% 27%,#fff,transparent),
+  radial-gradient(1px 1px at 12% 62%,#fff,transparent),radial-gradient(1.2px 1.2px at 88% 58%,#fff,transparent),
+  radial-gradient(1px 1px at 52% 44%,#fff,transparent),radial-gradient(1px 1px at 4% 82%,#fff,transparent)}
+.stars.s2{opacity:.5;animation-delay:-3.5s;transform:scale(-1,1)}
+@keyframes twinkle{from{opacity:.35}to{opacity:.85}}
+
+/* ============ COVER ============ */
+.cover{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,20px);padding:max(20px,env(safe-area-inset-top)) 22px max(20px,env(safe-area-inset-bottom));text-align:center;transition:opacity .8s ease,transform 1s ease}
+.cover.gone{opacity:0;transform:scale(1.05);pointer-events:none}
+.cover-scene{position:relative;perspective:1400px;padding:26px 0 18px;animation:bob 7s ease-in-out infinite}
+.cover-scene::after{content:"";position:absolute;left:12%;right:12%;bottom:2px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(8,3,20,.55),transparent);filter:blur(4px)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.book3d{--bw:264px;--bh:370px;--bd:42px;--rx:10deg;--ry:26deg;position:relative;width:var(--bw);height:var(--bh);transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .6s cubic-bezier(.3,.7,.2,1);cursor:pointer;z-index:1}
+@media (max-width:420px),(max-height:740px){.book3d{--bw:206px;--bh:288px;--bd:34px}}
+@media (max-height:600px){.book3d{--bw:150px;--bh:210px;--bd:26px}}
+.book3d span{position:absolute;display:block}
+.b-cover{left:0;top:0;width:var(--bw);height:var(--bh);transform-style:preserve-3d;transform-origin:left center;transform:translateZ(calc(var(--bd) / 2));transition:transform 1.25s cubic-bezier(.55,.05,.25,1) .2s}
+.b-out,.b-in{inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3px 10px 10px 3px;overflow:hidden}
+.b-out{display:flex!important;flex-direction:column;align-items:center;justify-content:space-between;padding:13% 10% 12%;color:#5A3A66;
+  background:radial-gradient(120% 70% at 12% 0%,rgba(255,255,255,.8),transparent 55%),radial-gradient(90% 60% at 100% 100%,rgba(255,206,176,.85),transparent 60%),linear-gradient(150deg,#F7C9D8 0%,#DCCAF7 46%,#C9B6F3 68%,#FFD5C0 100%);
+  box-shadow:inset 7px 0 10px -5px rgba(90,40,90,.4),inset 0 0 0 1px rgba(255,255,255,.6)}
+.b-out::before{content:"";position:absolute;inset:11px;border:1px solid rgba(255,255,255,.8);border-radius:6px;pointer-events:none}
+.b-out::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);transform:translateX(-60%);animation:sheen 7s ease-in-out infinite 1.5s;pointer-events:none}
+@keyframes sheen{0%,62%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.bc-kicker{position:static!important;font:italic 400 calc(var(--bw) * .056) var(--font-display);letter-spacing:.02em}
+.bc-title{position:static!important;font:italic 500 calc(var(--bw) * .2)/.86 var(--font-display);background:linear-gradient(125deg,#8A3B68,#5A46A6 55%,#A2506E);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.06em .1em}
+.bc-orn{position:static!important;width:42%;height:auto;color:#7C5A8A}
+.bc-for{position:static!important;font:italic 400 calc(var(--bw) * .056) var(--font-display)}
+.b-in{transform:rotateY(180deg);background:radial-gradient(circle at 25% 25%,rgba(255,255,255,.5) 1.5px,transparent 2px) 0 0/22px 22px,radial-gradient(circle at 75% 75%,rgba(169,80,122,.25) 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(160deg,#F6E3EC,#E6DDF7)}
+.b-page{left:2px;top:4px;width:calc(var(--bw) - 8px);height:calc(var(--bh) - 8px);transform:translateZ(calc(var(--bd) / 2 - 2px));background:var(--paper);border-radius:2px 6px 6px 2px;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--ink)}
+.b-page b{position:static!important;font:italic 500 calc(var(--bw) * .12)/1 var(--font-display)}
+.b-page i{position:static!important;font:italic 400 calc(var(--bw) * .05) var(--font-display);color:var(--ink-soft)}
+.b-back{left:0;top:0;width:var(--bw);height:var(--bh);transform:rotateY(180deg) translateZ(calc(var(--bd) / 2));border-radius:10px 3px 3px 10px;background:linear-gradient(135deg,#D9A9C4,#A99AE0)}
+.b-spine{top:0;height:var(--bh);width:var(--bd);left:calc(var(--bw) / 2 - var(--bd) / 2);transform:rotateY(-90deg) translateZ(calc(var(--bw) / 2));background:linear-gradient(90deg,#C48CB0,#ECBBCE 42%,#B8A2EC);display:flex!important;align-items:center;justify-content:center}
+.b-spine em{writing-mode:vertical-rl;transform:rotate(180deg);font:italic 500 calc(var(--bd) * .34) var(--font-display);color:#4B2C5A;letter-spacing:.04em}
+.b-edge-r{top:4px;height:calc(var(--bh) - 8px);width:calc(var(--bd) - 4px);left:calc(var(--bw) / 2 - var(--bd) / 2 + 2px);transform:rotateY(90deg) translateZ(calc(var(--bw) / 2 - 5px));background:repeating-linear-gradient(90deg,#FBF3EC 0 2px,#E8D9D2 2px 3px)}
+.b-edge-t,.b-edge-b{left:2px;width:calc(var(--bw) - 8px);height:calc(var(--bd) - 4px);top:calc(var(--bh) / 2 - var(--bd) / 2 + 2px);background:repeating-linear-gradient(0deg,#FBF3EC 0 2px,#E8D9D2 2px 3px)}
+.b-edge-t{transform:rotateX(90deg) translateZ(calc(var(--bh) / 2 - 4px))}
+.b-edge-b{transform:rotateX(-90deg) translateZ(calc(var(--bh) / 2 - 4px))}
+.cover-scene{transition:transform 1.2s cubic-bezier(.3,.7,.2,1)}
+.cover.opening .cover-scene{animation:none;transform:translateY(13vh) scale(1.06)}
+@media (max-width:460px){.cover.opening .cover-scene{transform:translateY(12vh) scale(.9)}}
+.cover.opening .book3d{--rx:2deg;--ry:-4deg;transition-duration:1.1s;transform:translateX(calc(var(--bw) / 2)) rotateX(var(--rx)) rotateY(var(--ry))}
+.cover.opening .b-cover{transform:translateZ(calc(var(--bd) / 2)) rotateY(-162deg)}
+.cover.opening .fade-out{opacity:0;transform:translateY(8px)}
+.fade-out{transition:opacity .5s ease,transform .5s ease}
+.cover-hand{margin:6px 0 0;font:400 clamp(30px,7vw,42px)/1.02 var(--font-hand);color:#FFD9C7;max-width:19ch;transform:rotate(-2deg);text-shadow:0 2px 20px rgba(255,170,150,.35)}
+.cover-sub{margin:0;font:300 clamp(15px,3.8vw,17px)/1.6 var(--font-body);color:var(--ui-soft);max-width:36ch;text-wrap:balance}
+.cta{appearance:none;border:0;cursor:pointer;margin-top:4px;padding:13px 32px 14px;border-radius:999px;font:600 20px/1 var(--font-display);letter-spacing:.01em;color:#3A2246;background:linear-gradient(120deg,#FFD7C2,#F6B9CD 50%,#CDBDF6);box-shadow:0 12px 30px -12px rgba(246,160,190,.75),inset 0 1px 0 rgba(255,255,255,.75);transition:transform .25s ease,box-shadow .25s ease}
+.cta:hover{transform:translateY(-2px);box-shadow:0 18px 38px -14px rgba(246,160,190,.9),inset 0 1px 0 rgba(255,255,255,.75)}
+.cta:active{transform:translateY(0) scale(.98)}
+.cover-time{margin:0;font:italic 300 14px var(--font-body);color:rgba(246,237,242,.5)}
+@media (max-height:600px){.cover-sub,.cover-time{display:none}.cover-hand{font-size:28px}}
+
+/* ============ READER ============ */
+.reader{position:fixed;inset:0;z-index:2;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:max(12px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));opacity:0;visibility:hidden;transform:scale(.97);transition:opacity .8s ease .1s,transform 1s cubic-bezier(.2,.7,.2,1) .1s}
+.reader.on{opacity:1;visibility:visible;transform:none}
+.stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;perspective:2400px}
+.book{position:relative;width:min(100%,600px);height:100%}
+.sheet{position:absolute;inset:0;background:var(--paper);border-radius:18px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-shadow:0 30px 60px -24px rgba(8,4,20,.75),0 0 0 1px rgba(255,255,255,.08);z-index:1}
+.half{position:relative;background-color:var(--paper);background-image:var(--grain);color:var(--ink)}
+.rh,.left .folio{display:none}
+.folio{font:400 14px var(--font-display);color:var(--ink-soft);text-align:center;padding:6px 0 18px}
+.page-body{padding:22px 22px 8px}
+.left .page-body{padding:14px 14px 4px}
+.corner{display:none}
+
+@media (min-width:900px) and (min-height:560px){
+  .stage{padding:16px 0 4px}
+  .book{width:min(94vw,1180px,calc((100vh - 118px) * 1.5));height:auto;aspect-ratio:1.5/1}
+  @supports (height:100svh){.book{width:min(94vw,1180px,calc((100svh - 118px) * 1.5))}}
+  .book::before{content:"";position:absolute;inset:-14px -16px;border-radius:22px;background:linear-gradient(140deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 40%,rgba(255,214,232,.12));border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 40px 90px -30px rgba(5,2,15,.85)}
+  .sheet{display:grid;grid-template-columns:1fr 1fr;overflow:visible;border-radius:10px;background:transparent;box-shadow:0 1px 0 var(--paper-edge),0 3px 0 -1px var(--paper),0 4px 0 -1px var(--paper-edge),0 6px 0 -2px var(--paper),0 7px 0 -2px var(--paper-edge),0 30px 50px -22px rgba(5,2,15,.65)}
+  .half{display:flex;flex-direction:column;overflow:hidden;min-height:0}
+  .half.left{border-radius:10px 0 0 10px;background-image:linear-gradient(270deg,rgba(70,34,60,.17),rgba(70,34,60,.05) 5%,transparent 13%),var(--grain)}
+  .half.right{border-radius:0 10px 10px 0;background-image:linear-gradient(90deg,rgba(70,34,60,.19),rgba(70,34,60,.05) 5%,transparent 13%),var(--grain)}
+  .rh,.left .folio{display:block}
+  .rh{font:italic 400 14px var(--font-display);color:var(--ink-soft);text-align:center;padding-top:clamp(14px,2.2vh,24px);letter-spacing:.02em;flex:none}
+  .folio{flex:none;padding:6px 0 clamp(10px,1.8vh,18px)}
+  .page-body{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(43,34,56,.2) transparent;padding:clamp(8px,1.4vh,16px) clamp(26px,3.3vw,50px) 6px}
+  .left .page-body{padding:clamp(8px,1.4vh,16px) clamp(24px,3vw,44px) 4px}
+  .page-body.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}
+  .corner{display:block;position:absolute;right:0;bottom:0;width:58px;height:58px;border:0;padding:0;background:none;cursor:pointer;z-index:2}
+  .corner::before{content:"";position:absolute;right:0;bottom:0;width:24px;height:24px;border-radius:0 0 10px 0;background:linear-gradient(315deg,#3A2B57 0 50%,#E9DCD5 50% 58%,#FFFAF6 100%);box-shadow:-2px -2px 5px rgba(40,20,50,.18);transition:width .3s ease,height .3s ease}
+  .corner:hover::before,.corner:focus-visible::before{width:40px;height:40px}
+  .corner.nudge::before{animation:nudge 1.6s ease-in-out 1.8s 2}
+  @keyframes nudge{50%{width:38px;height:38px}}
+}
+
+/* page turn */
+.leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:left center;transform-style:preserve-3d;z-index:6;pointer-events:none}
+.leaf.m{left:0;width:100%}
+.leaf-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.leaf-back{transform:rotateY(180deg)}
+.leaf-face>.half,.leaf-face>.sheet{position:absolute;inset:0}
+.leaf.m .leaf-face{border-radius:18px}
+.leaf.m .leaf-back{background:var(--paper) var(--grain)}
+.shade{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:3}
+.leaf-front .shade{background:linear-gradient(90deg,rgba(40,14,50,0),rgba(40,14,50,.3))}
+.leaf-back .shade{background:linear-gradient(270deg,rgba(40,14,50,0),rgba(40,14,50,.3))}
+
+/* ============ PLATES (left pages) ============ */
+.plate-page .page-body{display:flex;flex-direction:column}
+.plate-wrap{margin:0;display:flex;flex-direction:column;gap:10px;perspective:1000px}
+.plate{position:relative;height:clamp(230px,44vh,400px);border-radius:16px;overflow:hidden;background:linear-gradient(165deg,var(--s1),var(--s2) 55%,var(--s3));box-shadow:0 22px 36px -22px rgba(50,20,70,.6),inset 0 0 0 1px rgba(255,255,255,.5);transform:rotateX(calc(var(--my) * -4deg)) rotateY(calc(var(--mx) * 5deg));transition:transform .45s ease-out}
+.plate::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 20% 10%,rgba(255,255,255,.55),transparent 70%),radial-gradient(55% 40% at 85% 92%,rgba(255,255,255,.2),transparent 70%)}
+.plate.dark::before{opacity:.35}
+.plate-gloss{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 30%)}
+.plate .art{position:absolute;inset:0;width:100%;height:100%}
+.plate-wrap figcaption{font:italic 400 15.5px/1.3 var(--font-display);color:var(--ink-soft);text-align:center;padding:0 8px}
+.plate-wrap figcaption b{font-weight:600;font-style:normal;color:var(--ink)}
+@media (min-width:900px) and (min-height:560px){
+  .plate-wrap{flex:1;min-height:0}
+  .plate{flex:1;height:auto;min-height:0}
+}
+@media (hover:none){.plate{animation:sway 9s ease-in-out infinite alternate}}
+@keyframes sway{from{--mx:-.6;--my:-.3}to{--mx:.6;--my:.4}}
+.art .l-back,.art .l-mid,.art .l-front{transition:transform .45s ease-out}
+.art .l-back{transform:translate(calc(var(--mx) * -7px),calc(var(--my) * -7px))}
+.art .l-mid{transform:translate(calc(var(--mx) * 6px),calc(var(--my) * 6px))}
+.art .l-front{transform:translate(calc(var(--mx) * 16px),calc(var(--my) * 16px))}
+.float{animation:float 6s ease-in-out infinite}
+.float.f2{animation-duration:7.5s;animation-delay:-2.5s}
+@keyframes float{50%{transform:translateY(-9px)}}
+.spk{transform-box:fill-box;transform-origin:center;animation:tw 3.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+.stm{stroke-dasharray:10 12;animation:steam 3.2s linear infinite}
+@keyframes steam{from{stroke-dashoffset:0;opacity:.85}to{stroke-dashoffset:-44;opacity:.35}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.7s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1,1)}30%{transform:scale(.93,1.07) skewX(2deg)}65%{transform:scale(1.05,.95) skewX(-2deg)}}
+.hand-min{transform-origin:200px 255px;animation:spin 48s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.petal{transform-box:fill-box;transform-origin:center;animation:fall 8s linear infinite}
+@keyframes fall{0%{transform:translate(0,-30px) rotate(0);opacity:0}12%{opacity:.95}100%{transform:translate(-46px,300px) rotate(330deg);opacity:0}}
+.bird{transform-box:fill-box;transform-origin:center;animation:flap .95s ease-in-out infinite}
+@keyframes flap{50%{transform:scaleY(.5)}}
+.fly{animation:flyaway 8s ease-in-out infinite}
+@keyframes flyaway{50%{transform:translate(12px,-10px)}}
+.keysway{transform-box:fill-box;transform-origin:20% 50%;animation:keysway 5s ease-in-out infinite}
+@keyframes keysway{50%{transform:rotate(14deg)}}
+.rain{animation:rain 1.1s linear infinite}
+@keyframes rain{from{transform:translate(0,-6px);opacity:0}30%{opacity:.9}to{transform:translate(-6px,22px);opacity:0}}
+.sunspin{transform-origin:322px 104px;animation:spin 30s linear infinite}
+.wobble{transform-origin:260px 334px;animation:wobble 3.8s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(0)}38%{transform:rotate(9deg)}52%{transform:rotate(6.5deg)}66%{transform:rotate(9.5deg)}82%{transform:rotate(0)}}
+.pend{transform-origin:200px 272px;animation:pend 1.4s ease-in-out infinite alternate}
+@keyframes pend{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.epigraph{margin:.3rem 0 1.3rem;padding:.1rem 0 .1rem 1rem;border-left:2px solid rgba(169,80,122,.38)}
+.epigraph p{font:italic 400 19px/1.42 var(--font-display);color:var(--ink);margin:0}
+.epigraph footer{font:300 13.5px/1.4 var(--font-body);color:var(--ink-soft);margin-top:.45rem}
+.ink{stroke-dasharray:240;stroke-dashoffset:240;animation:write 5s ease-in-out infinite}
+@keyframes write{0%{stroke-dashoffset:240}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-240}}
+
+/* ============ TEXT PAGES ============ */
+.ch-head{display:flex;align-items:baseline;gap:.55rem;margin:0}
+.ch-word{font:italic 400 18px var(--font-display);color:var(--ink-soft)}
+.ch-num{font:italic 300 clamp(46px,4.6vw,62px)/.95 var(--font-display);background:linear-gradient(120deg,var(--plum),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.ch-title{font:500 clamp(23px,2.2vw,29px)/1.14 var(--font-display);margin:.15rem 0 .75rem;color:var(--ink);text-wrap:balance}
+.cite{font:400 13.5px/1.5 var(--font-body);color:var(--ink-soft);margin:0 0 .65rem}
+.cite cite{font-style:italic;color:var(--ink)}
+.scene{font:italic 300 14.5px/1.5 var(--font-body);color:var(--ink-soft);margin:0 0 1rem;padding-left:.8rem;border-left:2px solid rgba(169,80,122,.38)}
+.passage p{font:400 16px/1.68 var(--font-body);margin:0 0 .65em;color:var(--ink-ctx)}
+.passage p.key{color:var(--ink)}
+.passage .sp{font-variant-caps:all-small-caps;letter-spacing:.07em;font-weight:500;color:var(--ink-soft);margin-right:.5em}
+.passage .verse .sp{display:block;margin-bottom:.05em}
+.passage .dir{font-style:italic;font-variant-caps:normal;letter-spacing:0;font-weight:400}
+.passage .gap{text-align:center;letter-spacing:.5em;color:var(--ink-ctx);margin:.2em 0 .5em}
+.passage .vnum{font:500 16px var(--font-display);color:var(--ink-soft);margin-right:.6em}
+mark.hl{color:var(--ink);background-color:transparent;background-image:linear-gradient(100deg,transparent .25em,var(--marker) .35em,var(--marker) calc(100% - .35em),transparent calc(100% - .25em));background-repeat:no-repeat;background-position:0 62%;background-size:0% 82%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .2em;margin:0 -.2em;border-radius:.35em;transition:background-size .9s cubic-bezier(.6,.05,.25,1) .3s}
+.is-active mark.hl{background-size:100% 82%}
+.note{position:relative;margin:1.1rem 0 .4rem;padding:.25rem .2rem 0 2.6rem;font:400 clamp(23px,2vw,26px)/1.04 var(--font-hand);color:var(--pencil);transform:rotate(-1.2deg);transform-origin:left top;clip-path:inset(-20% 100% -20% 0)}
+.is-active .note{clip-path:inset(-20% -6% -20% 0);transition:clip-path 1.2s cubic-bezier(.45,0,.35,1) 1s}
+.note-arrow{position:absolute;left:.1rem;top:-.55rem;width:2.1rem;height:2.5rem}
+@media (min-width:900px) and (max-height:820px){
+  .passage p{font-size:15px;line-height:1.6}
+  .ch-num{font-size:46px}.ch-title{font-size:23px;margin-bottom:.5rem}
+  .scene{margin-bottom:.7rem;font-size:13.5px}.note{font-size:22px;margin-top:.8rem}
+  .cite{font-size:12.5px;margin-bottom:.5rem}.rh{padding-top:12px}.folio{padding-bottom:8px}
+}
+
+/* front matter */
+.fm-title{font:500 clamp(27px,2.5vw,32px)/1.1 var(--font-display);margin:.2rem 0 1rem;color:var(--ink)}
+.front p,.after p{font:400 16px/1.68 var(--font-body);margin:0 0 .85em;color:var(--ink)}
+.front .hand-line{font:400 26px/1.05 var(--font-hand);color:var(--pencil);transform:rotate(-1deg);margin:.2em 0 1em}
+.front .howto{font:italic 300 14.5px/1.5 var(--font-body);color:var(--ink-soft)}
+.doodle{display:block;width:54px;height:54px;color:var(--pencil);opacity:.85;margin:4px 0 4px -4px}
+.toc{list-style:none;margin:0;padding:0}
+.toc button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:2.3rem 1fr auto;align-items:baseline;gap:.35rem;width:100%;padding:.34rem .3rem;border-radius:8px;cursor:pointer;color:var(--ink)}
+@media (hover:hover){.toc button:hover{background:rgba(169,80,122,.08)}}
+.toc button:focus-visible{outline:2px solid var(--pencil);outline-offset:0}
+.toc-n{font:italic 400 15px var(--font-display);color:var(--plum)}
+.toc-t{font:500 16.5px/1.2 var(--font-display);display:flex;align-items:baseline;gap:.4rem;min-width:0}
+.toc-t::after{content:"";flex:1;min-width:1rem;border-bottom:1px dotted rgba(43,34,56,.32);transform:translateY(-.25em)}
+.toc-p{font:400 14px var(--font-display);color:var(--ink-soft)}
+.cast{font:italic 300 13.5px/1.55 var(--font-body);color:var(--ink-soft);margin:1rem .3rem .4rem}
+
+/* afterword + reply */
+.after .plate{height:clamp(150px,24vh,210px);flex:none}
+.after .plate-wrap{flex:none;margin-bottom:14px}
+.after .sign{font:400 32px/1 var(--font-hand);color:var(--pencil);transform:rotate(-2deg);margin:.3em 0 .2em}
+.after .ps{font:italic 300 14.5px/1.55 var(--font-body);color:var(--ink-soft)}
+.reply-lede{font:300 15px/1.55 var(--font-body);color:var(--ink-soft);margin:-.4rem 0 1rem}
+.reply-form{display:flex;flex-direction:column;gap:12px}
+.reply-form fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.reply-form legend{font:400 13.5px var(--font-body);color:var(--ink-soft);margin-bottom:8px;padding:0}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-block;padding:8px 15px;border-radius:999px;border:1px solid rgba(43,34,56,.2);background:rgba(255,255,255,.55);font:400 15px/1.2 var(--font-body);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chip span:hover{border-color:rgba(85,96,168,.5)}
+.chip input:checked+span{background:linear-gradient(120deg,#FFE0D2,#F7CADA 50%,#DCD1FA);border-color:rgba(169,80,122,.55)}
+.chip input:focus-visible+span{outline:2px solid var(--pencil);outline-offset:2px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field>span{font:400 13.5px var(--font-body);color:var(--ink-soft)}
+.field i{font-style:italic;opacity:.8}
+.field input,.field textarea{width:100%;font:400 16px/1.45 var(--font-body);color:var(--ink);background:rgba(255,255,255,.62);border:1px solid rgba(43,34,56,.18);border-radius:12px;padding:10px 12px;resize:vertical}
+.field textarea{min-height:88px}
+.field input::placeholder,.field textarea::placeholder{color:rgba(43,34,56,.4);font-style:italic}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--pencil);box-shadow:0 0 0 3px rgba(85,96,168,.15)}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.send{align-self:flex-start;appearance:none;border:0;cursor:pointer;padding:12px 28px 13px;border-radius:999px;font:600 19px/1 var(--font-display);color:#3A2246;background:linear-gradient(120deg,#FFD7C2,#F6B9CD 50%,#CDBDF6);box-shadow:0 10px 24px -12px rgba(169,80,122,.6),inset 0 1px 0 rgba(255,255,255,.75);transition:transform .2s}
+.send:hover{transform:translateY(-1px)}
+.send[disabled]{opacity:.6;cursor:default;transform:none}
+.status{min-height:1.2em;margin:0;font:400 14px/1.5 var(--font-body);color:#9A3D5F}
+.alt{margin:0;font:italic 300 13.5px/1.5 var(--font-body);color:var(--ink-soft)}
+.sent{padding-top:8px}
+.sent svg{width:64px;height:64px;margin-bottom:6px}
+.sent p{font:400 16px/1.65 var(--font-body);color:var(--ink);margin:0 0 .8em}
+.sent .ps{font:italic 300 14.5px/1.55 var(--font-body);color:var(--ink-soft)}
+
+/* the line is the star */
+.line{margin:.2rem 0 .5rem;font:italic 500 clamp(21px,2.05vw,27px)/1.36 var(--font-display);color:var(--ink);text-wrap:pretty}
+.line mark.hl{background-position:0 72%;background-size:0% 66%;padding:0 .12em;margin:0 -.12em}
+.is-active .line mark.hl{background-size:100% 66%}
+.src{font:400 13.5px/1.5 var(--font-body);color:var(--ink-soft);margin:0 0 .3rem}
+.src cite{font-style:italic;color:var(--ink)}
+.chapter .note{margin:.9rem 0 1rem}
+.excerpt{margin:0 0 .4rem;padding:.8rem .95rem .65rem;border-radius:12px;background:rgba(255,255,255,.52);border:1px solid rgba(43,34,56,.09)}
+.excerpt .scene{font:italic 300 13.5px/1.5 var(--font-body);color:var(--ink-soft);margin:0 0 .55rem;padding:0;border:0}
+.excerpt .scene b{font-style:normal;font-weight:500;color:var(--plum)}
+.excerpt .passage p{font-size:14px;line-height:1.6;margin-bottom:.5em}
+.excerpt .passage .sp{font-size:14px}
+.excerpt .where{font:300 12.5px/1.45 var(--font-body);color:var(--ink-soft);margin:.35rem 0 0}
+.letter-lede{font:300 15px/1.55 var(--font-body);color:var(--ink-soft);margin:-.4rem 0 1.1rem}
+.letter-lines{list-style:none;margin:0;padding:0}
+.letter-lines li{margin:0 0 1rem;opacity:0;transform:translateY(6px)}
+.is-active .letter-lines li{opacity:1;transform:none;transition:opacity .9s ease calc(var(--d) * .22s + .25s),transform .9s ease calc(var(--d) * .22s + .25s)}
+.letter-lines .ll{display:block;font:italic 500 19.5px/1.38 var(--font-display);color:var(--ink)}
+.letter-lines .ls{display:block;font:300 12px/1.4 var(--font-body);color:var(--ink-soft);margin-top:.2rem}
+.letter-sign{font:400 32px/1 var(--font-hand);color:var(--pencil);transform:rotate(-2deg);margin:.6rem 0 .4rem}
+@media (min-width:900px) and (max-height:820px){
+  .line{font-size:20px}.letter-lines .ll{font-size:17.5px}.letter-lines li{margin-bottom:.75rem}
+  .excerpt .passage p{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){.letter-lines li{opacity:1;transform:none}}
+.letter-dear{font:400 30px/1 var(--font-hand);color:var(--pencil);transform:rotate(-1.5deg);margin:0 0 .8rem}
+@media (min-width:900px) and (min-height:560px){.half.left.front .page-body{display:flex;flex-direction:column;justify-content:center;padding-bottom:40px}}
+.letter-sign{opacity:0}
+.is-active .letter-sign{opacity:1;transition:opacity 1.2s ease 2.9s}
+@media (prefers-reduced-motion:reduce){.letter-sign{opacity:1}}
+
+/* opening spread */
+.dedication .page-body,.epi .page-body{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.dedication .page-body{padding-top:48px;padding-bottom:20px}
+.epi .page-body{padding-top:8px;padding-bottom:40px}
+.orn{width:118px;height:auto;color:var(--plum);opacity:.65;margin-bottom:.6rem}
+.dedication .ded-1{margin:0;font:italic 400 clamp(42px,4.2vw,56px)/1.05 var(--font-display);background:linear-gradient(120deg,var(--plum),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .1em}
+.dedication .ded-2{margin:.35rem 0 0;font:italic 400 clamp(20px,1.8vw,24px)/1.3 var(--font-display);color:var(--ink-soft)}
+.epi .epigraph{border:0;padding:0;margin:0 auto;max-width:30ch}
+.epi .epigraph p{font:italic 400 clamp(21px,2vw,25px)/1.45 var(--font-display);color:var(--ink)}
+.epi .epigraph footer{margin-top:1rem;font:300 13.5px/1.4 var(--font-body);color:var(--ink-soft)}
+.epi .turn-hint{margin:2.2rem 0 0;font:italic 300 13.5px/1.4 var(--font-body);color:var(--ink-soft)}
+@media (min-width:900px) and (min-height:560px){.dedication .page-body{padding-top:8px;padding-bottom:40px}}
+/* reply steps */
+.q-big{margin:.2rem 0 1.2rem;font:italic 500 clamp(27px,2.6vw,33px)/1.2 var(--font-display);color:var(--ink)}
+.answers{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:1.1rem}
+.ans{appearance:none;cursor:pointer;padding:13px 26px;border-radius:999px;border:1px solid rgba(169,80,122,.38);background:rgba(255,255,255,.6);font:500 18px/1 var(--font-display);color:var(--ink);transition:background .2s,border-color .2s,transform .15s}
+.ans:hover{background:linear-gradient(120deg,#FFE0D2,#F7CADA 50%,#DCD1FA);border-color:rgba(169,80,122,.6)}
+.ans:active{transform:scale(.97)}
+.reply-text{font:400 16px/1.65 var(--font-body);color:var(--ink);margin:-.2rem 0 1rem}
+.form-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.linkish{appearance:none;border:0;background:none;padding:4px 0;cursor:pointer;font:italic 300 14px var(--font-body);color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
+.sheet{background-image:var(--grain)}
+@media not all and (min-width:900px) and (min-height:560px){
+  .sheet:has(> .dedication){display:flex;flex-direction:column;justify-content:center}
+  .sheet:has(> .dedication) .page-body{padding-top:12px;padding-bottom:12px}
+}
+
+/* the ending: answer in a borrowed line */
+.acards{display:flex;flex-direction:column;gap:12px;margin:0 0 1rem}
+.acard{all:unset;box-sizing:border-box;display:block;cursor:pointer;padding:14px 18px 13px;border-radius:14px;background:rgba(255,255,255,.62);border:1px solid rgba(169,80,122,.22);box-shadow:0 10px 22px -18px rgba(60,30,80,.5);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.acard:hover,.acard:focus-visible{transform:translateY(-2px);border-color:rgba(169,80,122,.5);box-shadow:0 16px 30px -18px rgba(60,30,80,.6)}
+.acard:focus-visible{outline:2px solid var(--pencil);outline-offset:3px}
+.acard .aq{display:block;font:italic 500 21px/1.3 var(--font-display);color:var(--ink)}
+.acard .aq mark.hl{background-size:0% 70%;background-position:0 72%;transition:background-size .6s cubic-bezier(.6,.05,.25,1)}
+.acard:hover .aq mark.hl,.acard:focus-visible .aq mark.hl,.acard.chosen .aq mark.hl{background-size:100% 70%}
+.acard .aa{display:block;margin-top:.3rem;font:300 12.5px/1.4 var(--font-body);color:var(--ink-soft)}
+.acard .aa cite{font-style:italic}
+.acard .ag{display:block;margin-top:.35rem;font:400 21px/1.05 var(--font-hand);color:var(--pencil)}
+.acard.chosen{cursor:default;border-color:rgba(169,80,122,.55);background:linear-gradient(120deg,rgba(255,236,226,.9),rgba(250,226,238,.9) 50%,rgba(234,228,252,.9))}
+.acard.chosen:hover{transform:none}
+.resp{margin:.2rem 0 1rem}
+.resp-q{margin:0;font:italic 500 21px/1.3 var(--font-display);color:var(--ink)}
+.resp-src{margin:.2rem 0 .2rem;font:300 12.5px/1.4 var(--font-body);color:var(--ink-soft)}
+.resp-src cite{font-style:italic}
+.resp-hand{margin:.3rem 0 0;font:400 25px/1.1 var(--font-hand);color:var(--pencil);transform:rotate(-1deg)}
+.sent{text-align:center;padding-top:6px}
+.sent .seal{width:70px;height:70px;margin:0 auto 6px;display:block}
+.sent .wax{transform-box:fill-box;transform-origin:center;animation:stamp .6s cubic-bezier(.3,1.6,.5,1) .35s both}
+@keyframes stamp{from{transform:scale(2.2);opacity:0}to{transform:scale(1);opacity:1}}
+.sent p{margin-left:auto;margin-right:auto;max-width:34ch}
+.flyaway{display:block;width:56px;height:28px;margin:.4rem auto 0;animation:flyoff 3.2s ease-in 1s forwards}
+@keyframes flyoff{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(160px,-120px) scale(.5);opacity:0}}
+.fin{margin:1.8rem 0 .5rem;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.fin-orn{width:96px;color:var(--plum);opacity:.6}
+.fin-wrap{position:relative;display:inline-block;padding-top:48px}
+.fin-end{display:inline-block;font:italic 400 38px/1 var(--font-display);color:var(--ink)}
+.fin-strike{position:absolute;left:-8%;top:68px;height:2.5px;width:0;background:var(--pencil);border-radius:2px;transform:rotate(-5deg);transform-origin:left center;animation:strike .6s ease-out 1.3s forwards}
+@keyframes strike{to{width:116%}}
+.fin-two{position:absolute;left:50%;top:2px;white-space:nowrap;font:400 34px/1 var(--font-hand);color:var(--pencil);transform:translateX(-50%) rotate(-5deg);clip-path:inset(-20% 100% -20% 0);animation:penIn 1.1s cubic-bezier(.5,0,.3,1) 2s forwards}
+@keyframes penIn{to{clip-path:inset(-20% -4% -20% 0)}}
+@media (prefers-reduced-motion:reduce){.fin-strike{width:116%}.fin-two{clip-path:none}.flyaway{opacity:0}}
+
+.own-row{margin:-.1rem 0 .7rem}
+.own-link{all:unset;cursor:pointer;font:italic 300 14.5px/1.5 var(--font-body);color:var(--ink-soft);text-decoration:underline;text-decoration-color:rgba(43,34,56,.25);text-underline-offset:4px;padding:2px 0;transition:color .2s,text-decoration-color .2s}
+.own-link:hover{color:var(--plum);text-decoration-color:rgba(169,80,122,.5)}
+.own-link:focus-visible{outline:2px solid var(--pencil);outline-offset:3px;border-radius:4px}
+.own-note{margin:-.3rem 0 1rem}
+/* ============ NAV ============ */
+.nav{position:relative;z-index:3;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;width:min(100%,600px);margin:12px auto 0}
+@media (min-width:900px) and (min-height:560px){.nav{width:min(520px,90vw);margin-top:20px}}
+.nbtn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;cursor:pointer;color:var(--ui);transition:background .2s,transform .15s,opacity .2s}
+.nbtn:hover{background:rgba(255,255,255,.18)}
+.nbtn:active{transform:scale(.93)}
+.nbtn[disabled]{opacity:.28;cursor:default}
+.nbtn svg{width:20px;height:20px}
+.progress{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.plabel{font:italic 400 17px/1.1 var(--font-display);color:var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pbar{position:relative;width:100%;max-width:240px;height:2px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+.pbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--apricot),var(--rose),var(--lilac));transition:width .7s ease}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  mark.hl{background-size:100% 82%}
+  .note{clip-path:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".62"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".05"/>
+    </linearGradient>
+    <linearGradient id="gEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".75"/>
+    </linearGradient>
+    <linearGradient id="gDepth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".35" stop-color="#3A1F5C" stop-opacity="0"/>
+      <stop offset="1" stop-color="#3A1F5C" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="gFlame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6D8"/>
+      <stop offset=".5" stop-color="#FFC66E"/>
+      <stop offset="1" stop-color="#FF8C5E"/>
+    </linearGradient>
+    <radialGradient id="gGalaxy" cx=".5" cy=".5" r=".55">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset=".14" stop-color="#E7DCFF"/>
+      <stop offset=".4" stop-color="#8F6FE0"/>
+      <stop offset=".75" stop-color="#3C2A7A"/>
+      <stop offset="1" stop-color="#23184D"/>
+    </radialGradient>
+    <radialGradient id="gDoorLight" cx=".5" cy=".55" r=".65">
+      <stop offset="0" stop-color="#FFFDF0"/>
+      <stop offset=".45" stop-color="#FFF0C2"/>
+      <stop offset="1" stop-color="#FFD9A0" stop-opacity=".6"/>
+    </radialGradient>
+    <filter id="fBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="fShadow" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="fSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+</svg>
+
+<div class="sky" aria-hidden="true">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="stars"></div><div class="stars s2"></div>
+</div>
+
+<!-- ============ COVER ============ -->
+<main class="cover" id="cover">
+  <div class="cover-scene">
+    <div class="book3d" id="book3d" aria-hidden="true">
+      <span class="b-back"></span>
+      <span class="b-spine"><em>Borrowed Lines</em></span>
+      <span class="b-edge-r"></span>
+      <span class="b-edge-t"></span>
+      <span class="b-edge-b"></span>
+      <span class="b-page"><b>Borrowed Lines</b><i>a letter in twelve borrowed lines</i></span>
+      <span class="b-cover">
+        <span class="b-out">
+          <span class="bc-kicker">a letter in borrowed lines</span>
+          <span class="bc-title">Borrowed<br>Lines</span>
+          <svg class="bc-orn" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M8 24 C 30 24, 40 14, 60 20 C 80 26, 90 16, 112 16"/><path d="M60 20 C 56 10, 62 4, 70 3 C 70 11, 66 17, 60 20 Z"/><path d="M60 20 C 52 16, 44 18, 42 24 C 50 26, 56 24, 60 20 Z"/><circle cx="14" cy="24" r="1.6" fill="currentColor"/><circle cx="106" cy="16" r="1.6" fill="currentColor"/></svg>
+          <span class="bc-for" id="coverFor">for one reader</span>
+        </span>
+        <span class="b-in"></span>
+      </span>
+    </div>
+  </div>
+  <p class="cover-hand fade-out">I couldn’t find the right words, so I borrowed some.</p>
+  <p class="cover-sub fade-out">Twelve real lines from ten real books, arranged into one small letter.</p>
+  <button class="cta fade-out" id="openBtn" type="button">Open the book</button>
+  <p class="cover-time fade-out">It takes about four minutes.</p>
+</main>
+
+<!-- ============ READER ============ -->
+<div class="reader" id="reader" aria-hidden="true">
+  <div class="stage" id="stage">
+    <div class="book" id="book" role="region" aria-label="Borrowed Lines">
+      <div class="sheet" id="sheet"></div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Turn pages">
+    <button class="nbtn" id="prev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19"/></svg></button>
+    <div class="progress"><span class="plabel" id="plabel">Before you begin</span><span class="pbar"><i id="pfill"></i></span></div>
+    <button class="nbtn" id="next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19"/></svg></button>
+  </nav>
+  <p class="sr" id="live" aria-live="polite"></p>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* =========================================================
+   SETTINGS — the only part you need to edit
+   ========================================================= */
+const CONFIG = {
+  // Free key from https://web3forms.com (enter your email, the key arrives in your inbox).
+  // It hides your real email address, so the page stays anonymous.
+  WEB3FORMS_KEY: 'da5e6c2c-f47f-4b74-a171-6d6264e3ac13',
+  // Optional: her first name, shown on the cover as “for ___”. Leave '' for “for one reader”.
+  READER_NAME: '',
+};
+
+/* =========================================================
+   THE BOOK — every highlighted line checked word for word
+   against the original texts. ==text== marks the highlight.
+   ========================================================= */
+const CH = [
+{
+  title:'The moment I noticed you',
+  line:'I was gone, headlong, before I had sense to say a word to her.',
+  book:'David Copperfield', author:'Charles Dickens', year:'1850',
+  where:'Chapter 26, “I Fall into Captivity”',
+  scene:'David meets Dora for the very first time.',
+  blocks:[
+    {t:'…All was over in a moment. I had fulfilled my destiny. I was a captive and a slave.'},
+    {t:'…There was no pausing on the brink; no looking down, or looking back; ==I was gone, headlong, before I had sense to say a word to her.=='}
+  ],
+  note:'That’s honestly how it happened. You caught my attention before I’d said a single word to you. (Technically, this book is my first word.)',
+  art:'cage', caption:'Captivity, as Mr. Copperfield describes it', sky:['#FFD9E4','#EAD6FF','#FFE6D6']
+},
+{
+  title:'The small problem of never having met',
+  line:'I certainly have not the talent which some people possess of conversing easily with those I have never seen before.',
+  book:'Pride and Prejudice', author:'Jane Austen', year:'1813',
+  where:'Chapter 31',
+  scene:'Elizabeth teases Mr. Darcy for being so stiff with strangers. He admits it.',
+  blocks:[
+    {t:'“…It is because he will not give himself the trouble.”'},
+    {t:'==“I certainly have not the talent which some people possess,” said Darcy, “of conversing easily with those I have never seen before.== I cannot catch their tone of conversation, or appear interested in their concerns, as I often see done.”'}
+  ],
+  note:'We’ve never met, and like Mr. Darcy, I’m hopeless at starting conversations with strangers. So instead of a clumsy message, I made you this.',
+  art:'teacup', caption:'Tea with a stranger, which I am bad at', sky:['#FFD7DE','#FFE4D2','#F4D0EA']
+},
+{
+  title:'Where to begin',
+  line:'“Where shall I begin, please your Majesty?”\n“Begin at the beginning, and go on till you come to the end: then stop.”',
+  book:'Alice’s Adventures in Wonderland', author:'Lewis Carroll', year:'1865',
+  where:'Chapter XII, “Alice’s Evidence”',
+  scene:'The White Rabbit is handed a letter to read aloud, and isn’t sure how to start.',
+  blocks:[
+    {t:'The White Rabbit put on his spectacles. ==‘Where shall I begin, please your Majesty?’== he asked.'},
+    {t:'==‘Begin at the beginning,’ the King said gravely, ‘and go on till you come to the end: then stop.’=='}
+  ],
+  note:'Very sensible. So I’m beginning at the beginning, and I promise to stop at the end.',
+  art:'watch', caption:'A watch, saying it’s time to begin', sky:['#CFD7FF','#E6D3FF','#FFD9E7']
+},
+{
+  title:'Why I keep making jokes',
+  line:'I long to speak the deepest words I have to say to you; but I dare not, for fear you should laugh. That is why I laugh at myself and shatter my secret in jest.',
+  book:'The Gardener', author:'Rabindranath Tagore', year:'1913',
+  where:'Poem 41',
+  scene:'The opening of a short love poem.',
+  blocks:[
+    {t:'==I long to speak the deepest words I have to say to you; but I dare not, for fear you should laugh.\nThat is why I laugh at myself and shatter my secret in jest.==\nI make light of my pain, afraid you should do so.'}
+  ],
+  note:'So if my notes get a little silly, now you know why. The jokes are just nerves in a disguise.',
+  art:'mask', caption:'A secret, dressed up as a joke', sky:['#3A2556','#874B7E','#F0A9B8'], dark:true
+},
+{
+  title:'So I decided to write',
+  line:'I can listen no longer in silence. I must speak to you by such means as are within my reach.',
+  book:'Persuasion', author:'Jane Austen', year:'1817',
+  where:'Chapter 23',
+  scene:'Too shy to say it out loud, Captain Wentworth writes Anne a letter and slips it to her.',
+  blocks:[
+    {t:'…her eyes devoured the following words:'},
+    {t:'“==I can listen no longer in silence. I must speak to you by such means as are within my reach.== You pierce my soul. I am half agony, half hope.…”'}
+  ],
+  note:'This little book is the means within my reach. My own words kept coming out wrong, so I borrowed some from far better writers.',
+  art:'inkwell', caption:'A letter, written while everyone else was talking', sky:['#F7E7D8','#F2DCEB','#DCD7F7']
+},
+{
+  title:'Why I haven’t told you my name',
+  line:'By a name\nI know not how to tell thee who I am.',
+  book:'Romeo and Juliet', author:'William Shakespeare', year:'c. 1597',
+  where:'Act II, Scene 2',
+  scene:'Juliet hears a voice in the dark garden and asks who is there.',
+  blocks:[
+    {sp:'Juliet', t:'What man art thou that, thus bescreen’d in night,\nSo stumblest on my counsel?'},
+    {sp:'Romeo', t:'==By a name\nI know not how to tell thee who I am.==\nMy name, dear saint, is hateful to myself,\nBecause it is an enemy to thee.'}
+  ],
+  note:'I will tell you, I promise. But it wouldn’t feel fair to, until I’ve asked you one honest question. It’s waiting a few pages from now.',
+  art:'quill', caption:'A balcony, and a voice in the dark', sky:['#1F2352','#463A80','#AB8DCA'], dark:true
+},
+{
+  title:'What I’m really hoping for',
+  line:'Isn’t it splendid to think of all the things there are to find out about?',
+  book:'Anne of Green Gables', author:'L. M. Montgomery', year:'1908',
+  where:'Chapter II, “Matthew Cuthbert Is Surprised”',
+  scene:'On the drive home, Anne asks shy Matthew one question after another.',
+  blocks:[
+    {t:'“…And what *does* make the roads red?”'},
+    {t:'“Well now, I dunno,” said Matthew.'},
+    {t:'“Well, that is one of the things to find out sometime. ==Isn’t it splendid to think of all the things there are to find out about?== It just makes me feel glad to be alive—it’s such an interesting world.…”'}
+  ],
+  note:'No grand plan. I’d just love the chance to find out about you: the books you love, what makes you laugh, what makes the roads red.',
+  art:'blossom', caption:'The White Way of Delight, as Anne named it', sky:['#FFE2EC','#F9E6F3','#DFF1FF']
+},
+{
+  title:'Hoping all of this makes sense',
+  line:'He looked at her as though his life depended on her understanding the words.',
+  book:'Anna Karenina', author:'Leo Tolstoy', year:'1878',
+  where:'Part Four, Chapter 13', trans:'Translated by Constance Garnett (1901)',
+  scene:'Too nervous to say it aloud, Levin writes his question to Kitty in chalk, using only the first letter of each word.',
+  blocks:[
+    {t:'“Here,” he said; and he wrote the initial letters, *w, y, t, m, i, c, n, b, d, t, m, n, o, t*.'},
+    {t:'There seemed no likelihood that she could make out this complicated sentence; but ==he looked at her as though his life depended on her understanding the words.== She glanced at him seriously, then leaned her puckered brow on her hands and began to read. Once or twice she stole a look at him, as though asking him, “Is it what I think?”'},
+    {t:'“I understand,” she said, flushing a little.'}
+  ],
+  note:'Levin hoped Kitty could read a whole sentence written in first letters. I’m hoping you can read one written entirely in other people’s words. (Kitty managed it. Just saying.)',
+  art:'chalk', caption:'A card table, a piece of chalk, and a sentence in first letters', sky:['#DDF1E6','#E3E0F7','#FBE6DA']
+},
+{
+  title:'The one honest question',
+  line:'Tell me once for all, are you engaged to him?',
+  book:'Pride and Prejudice', author:'Jane Austen', year:'1813',
+  where:'Chapter 56',
+  scene:'Lady Catherine has stormed in to demand a single answer from Elizabeth.',
+  blocks:[
+    {t:'“Whatever my connections may be,” said Elizabeth, “if your nephew does not object to them, they can be nothing to *you*.”'},
+    {t:'==“Tell me once for all, are you engaged to him?”=='},
+    {t:'Though Elizabeth would not, for the mere purpose of obliging Lady Catherine, have answered this question, she could not but say, after a moment’s deliberation:'},
+    {t:'“I am not.”'},
+    {t:'Lady Catherine seemed pleased.'}
+  ],
+  note:'Here it is, the honest question. Lady Catherine asks it rather rudely; on the last page, you can answer it far more gently, in a borrowed line. (And if it’s “I am not”… I may also seem pleased.)',
+  art:'lorgnette', caption:'One question, asked rather rudely', sky:['#E9DDFB','#F6D9E6','#FFE9D6']
+},
+{
+  title:'If your heart already belongs to someone',
+  line:'For you, and for any dear to you, I would do anything.',
+  book:'A Tale of Two Cities', author:'Charles Dickens', year:'1859',
+  where:'Book II, Chapter XIII, “The Fellow of No Delicacy”',
+  scene:'Sydney Carton knows Lucie’s heart belongs to someone else. He tells her how he feels, just once, and lets her go.',
+  blocks:[
+    {t:'“Be under no apprehension, Miss Manette, of my ever resuming this conversation by so much as a passing word. I will never refer to it again.…”'},
+    {gap:true},
+    {t:'“…It is useless to say it, I know, but it rises out of my soul. ==For you, and for any dear to you, I would do anything.==…”'}
+  ],
+  note:'And if the answer is yes, then whoever holds that place is a lucky person. I’m truly happy for you both, and this is where I quietly step aside.',
+  art:'rose', caption:'A rose, left for someone else’s happiness', sky:['#2A2140','#5B3A5E','#C98A86'], dark:true
+},
+{
+  title:'You’re completely free',
+  line:'Stray birds of summer come to my window to sing and fly away.',
+  book:'Stray Birds', author:'Rabindranath Tagore', year:'1916',
+  where:'Verse 1',
+  scene:'The very first line of the book.',
+  blocks:[
+    {num:'1', t:'==Stray birds of summer come to my window to sing and fly away.==\nAnd yellow leaves of autumn, which have no songs, flutter and fall there with a sigh.'}
+  ],
+  note:'Either way, this little book is one of those birds. It came to your window and sang for a while. If you’d rather it flew on, it will, quietly and for good.',
+  art:'window', caption:'A window, left open for stray birds', sky:['#FFDAC5','#F6CFE1','#D7CDF6']
+},
+{
+  title:'Just one word',
+  line:'One word from you will silence me on this subject for ever.',
+  book:'Pride and Prejudice', author:'Jane Austen', year:'1813',
+  where:'Chapter 58',
+  scene:'Darcy asks Elizabeth a second time, and leaves the final say entirely to her.',
+  blocks:[
+    {t:'“You are too generous to trifle with me. If your feelings are still what they were last April, tell me so at once. *My* affections and wishes are unchanged, but ==one word from you will silence me on this subject for ever.==”'},
+    {t:'Elizabeth, feeling all the more than common awkwardness and anxiety of his situation, now forced herself to speak;…'}
+  ],
+  note:'So it all comes down to the last page, where you get to borrow a line of your own. If it’s no, you’ll never hear about this again. If it’s yes, I’ll write back properly, with my real name.',
+  art:'envelope', caption:'A question, waiting for one word', sky:['#FFDBE6','#F3DCF7','#FFE8D6']
+}
+];
+
+const ROMAN = ['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII'];
+const LETTER = CH.length + 1; // all the lines, together
+const LAST = CH.length + 2;   // afterword + reply
+const TOTAL = CH.length + 3;
+const form = {pick:'', message:'', contact:'', sent:false};
+
+/* =========================================================
+   GLASS ART — drawn in SVG, layered for depth
+   ========================================================= */
+const gl = (el, tint) => `<${el} fill="${tint}"/><${el} fill="url(#gFill)"/><${el} fill="url(#gDepth)"/><${el} fill="none" stroke="url(#gEdge)" stroke-width="1.6"/>`;
+const glS = (d, w, tint) => { const o = (w * .16).toFixed(1); return `<path d="${d}" fill="none" stroke="${tint}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="${Math.max(1.2,w*.18).toFixed(1)}" stroke-linecap="round" transform="translate(-${o} -${o})"/>`; };
+const shine = (d, w = 3, o = .85) => `<path d="${d}" fill="none" stroke="#fff" stroke-opacity="${o}" stroke-width="${w}" stroke-linecap="round"/>`;
+const glow = (cx, cy, r, c, o = .7) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}" opacity="${o}" filter="url(#fBlur)"/>`;
+const shadow = (cx, cy, rx, ry) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#2A1840" opacity=".25" filter="url(#fShadow)"/>`;
+const sparkles = pts => pts.map(([x, y, s], i) => `<path class="spk" style="animation-delay:${(i*.75).toFixed(2)}s" d="M${x} ${y-s} Q${x} ${y} ${x+s} ${y} Q${x} ${y} ${x} ${y+s} Q${x} ${y} ${x-s} ${y} Q${x} ${y} ${x} ${y-s} Z" fill="#fff"/>`).join('');
+const svgWrap = (back, mid, front, still = '', extra = '') => `<svg class="art" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><g class="l-back">${back}</g><g class="l-mid">${still}<g class="float">${mid}</g>${extra ? `<g class="float f2">${extra}</g>` : ''}</g><g class="l-front">${front}</g></svg>`;
+
+const ART = {
+  watch(){
+    let ticks = '';
+    for (let i = 0; i < 60; i++){
+      const a = i * Math.PI / 30, major = i % 5 === 0, r1 = 88, r2 = major ? 78 : 84;
+      ticks += `<line x1="${(200+r1*Math.sin(a)).toFixed(1)}" y1="${(255-r1*Math.cos(a)).toFixed(1)}" x2="${(200+r2*Math.sin(a)).toFixed(1)}" y2="${(255-r2*Math.cos(a)).toFixed(1)}" stroke="rgba(70,50,120,${major ? .55 : .3})" stroke-width="${major ? 2.2 : 1}" stroke-linecap="round"/>`;
+    }
+    const nums = [['XII',200,192],['III',265,262],['VI',200,333],['IX',135,262]].map(([t,x,y]) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="21" font-weight="500" fill="rgba(70,50,120,.62)">${t}</text>`).join('');
+    const back = shadow(200,436,96,11) + glow(200,255,95,'#9FB0FF',.55) + glow(140,170,55,'#FFC3D8',.6);
+    const mid = `<path d="M200 96 C 160 50, 100 70, 74 40" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3.2" stroke-dasharray="1 7" stroke-linecap="round"/>`
+      + glS('M184 110 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0', 6, 'rgba(255,226,196,.55)')
+      + gl('rect x="187" y="124" width="26" height="22" rx="6"', 'rgba(255,214,176,.5)')
+      + gl('circle cx="200" cy="255" r="112"', 'rgba(182,194,255,.34)')
+      + `<circle cx="200" cy="255" r="96" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/>`
+      + ticks + nums
+      + `<line x1="200" y1="255" x2="200" y2="206" stroke="rgba(76,46,120,.8)" stroke-width="4.5" stroke-linecap="round"/>`
+      + `<g class="hand-min"><line x1="200" y1="255" x2="200" y2="182" stroke="rgba(169,80,122,.8)" stroke-width="2.6" stroke-linecap="round"/></g>`
+      + `<circle cx="200" cy="255" r="6" fill="#fff" fill-opacity=".9"/>`
+      + shine('M114 214 A 92 92 0 0 1 168 162', 5, .9) + shine('M262 330 A 92 92 0 0 0 290 290', 3, .5);
+    const extra = `<g transform="translate(318 128) rotate(16)">${gl('rect x="-26" y="-36" width="52" height="72" rx="7"','rgba(255,196,214,.45)')}<path d="M0 10 C -16 -2, -12 -20, 0 -11 C 12 -20, 16 -2, 0 10 Z" fill="rgba(214,72,116,.62)"/></g><g transform="translate(84 372) rotate(-20)">${gl('rect x="-20" y="-28" width="40" height="56" rx="6"','rgba(196,206,255,.45)')}<path d="M0 8 C -12 -2, -9 -15, 0 -8 C 9 -15, 12 -2, 0 8 Z" fill="rgba(214,72,116,.55)"/></g>`;
+    return svgWrap(back, mid, sparkles([[96,118,9],[330,300,7],[268,86,5],[128,336,6],[344,206,4]]), '', extra);
+  },
+  teacup(){
+    const back = shadow(200,428,140,13) + glow(200,300,100,'#FFB0C6',.5) + glow(272,196,60,'#FFD0A6',.55);
+    const steam = ['M172 236 C 158 212, 186 196, 172 168 C 162 148, 178 132, 170 112','M202 230 C 188 204, 218 190, 204 160 C 194 138, 212 122, 204 98','M232 236 C 220 214, 246 198, 234 172 C 226 152, 240 138, 234 120']
+      .map((d,i) => `<path class="stm" style="animation-delay:${(-i*.7).toFixed(1)}s" d="${d}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3.5" stroke-linecap="round"/>`).join('');
+    const mid = gl('ellipse cx="200" cy="372" rx="140" ry="28"','rgba(255,214,200,.4)')
+      + `<ellipse cx="200" cy="368" rx="72" ry="12" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/>`
+      + glS('M282 280 C 338 272, 342 340, 276 332', 12, 'rgba(255,190,210,.5)')
+      + gl('path d="M112 256 C 114 330, 150 362, 200 362 C 250 362, 286 330, 288 256 Z"','rgba(255,190,212,.38)')
+      + `<path d="M124 292 C 160 308, 240 308, 276 292" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-dasharray="0.5 10" stroke-linecap="round"/>`
+      + gl('ellipse cx="200" cy="256" rx="88" ry="20"','rgba(255,255,255,.14)')
+      + `<ellipse cx="200" cy="259" rx="77" ry="14" fill="rgba(190,112,82,.55)"/><ellipse cx="176" cy="255" rx="26" ry="4" fill="#fff" fill-opacity=".35"/>`
+      + shine('M124 272 C 128 314, 148 340, 172 352', 4, .85) + steam;
+    return svgWrap(back, mid, sparkles([[80,150,8],[332,120,6],[96,300,5],[326,330,5]]));
+  },
+  cage(){
+    const bars = [118,148,176,224,252,282].map(x => `<path d="M${x} 382 L${x} 214 Q${x} 128 200 116" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.2"/>`).join('') + `<path d="M200 382 L200 116" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.2"/>`;
+    const back = shadow(200,432,120,12) + glow(200,280,90,'#FFB3CB',.55) + glow(150,150,55,'#D9C6FF',.6);
+    const mid = glS('M188 76 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0', 5, 'rgba(255,220,190,.6)')
+      + `<line x1="200" y1="88" x2="200" y2="104" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>`
+      + gl('path d="M108 214 C 108 120, 292 120, 292 214 L292 382 L108 382 Z"','rgba(255,214,232,.16)')
+      + bars
+      + gl('ellipse cx="200" cy="112" rx="15" ry="7"','rgba(255,214,176,.55)')
+      + gl('ellipse cx="200" cy="214" rx="92" ry="13"','rgba(255,255,255,.12)')
+      + `<line x1="146" y1="306" x2="254" y2="306" stroke="rgba(255,226,196,.9)" stroke-width="5" stroke-linecap="round"/>`
+      + glow(200,276,30,'#FF9EBD',.75)
+      + gl('path d="M200 300 C 172 282, 160 266, 166 252 C 172 238, 192 236, 200 252 C 208 236, 228 238, 234 252 C 240 266, 228 282, 200 300 Z"','rgba(240,90,140,.55)')
+      + shine('M176 252 C 178 246, 184 244, 188 247', 2.5, .9)
+      + `<path d="M226 332 L226 270 Q226 258 238 258 L262 258 Q274 258 274 270 L274 332" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>`
+      + gl('path d="M274 270 L312 258 L312 324 L274 332 Z"','rgba(255,214,232,.2)')
+      + `<g stroke="#fff" stroke-opacity=".55" stroke-width="1.5"><line x1="286" y1="267" x2="286" y2="329"/><line x1="299" y1="263" x2="299" y2="326"/></g>`
+      + gl('path d="M98 382 L302 382 L292 408 L108 408 Z"','rgba(255,214,190,.48)')
+      + shine('M118 236 Q120 160 170 134', 4, .8);
+    return svgWrap(back, mid, sparkles([[86,130,8],[330,160,6],[338,330,5],[64,300,5],[250,72,4]]));
+  },
+  mask(){
+    const back = shadow(200,432,120,12) + glow(200,260,105,'#FF9EBF',.5) + glow(150,180,55,'#FFD3E2',.6);
+    const mid = gl('path d="M200 376 C 112 310, 70 254, 92 200 C 110 156, 170 146, 200 196 C 230 146, 290 156, 308 200 C 330 254, 288 310, 200 376 Z"','rgba(244,120,160,.42)')
+      + shine('M112 204 C 118 178, 140 166, 162 170', 4, .85);
+    const extra = glS('M132 262 L 78 404', 7, 'rgba(255,214,170,.6)')
+      + `<g transform="rotate(-8 200 232)">${gl('path d="M104 228 C 104 186, 168 178, 200 194 C 232 178, 296 186, 296 228 C 296 270, 244 280, 200 254 C 156 280, 104 270, 104 228 Z"','rgba(226,214,255,.55)')}`
+      + `<path d="M136 224 Q158 204 180 224 Q158 236 136 224 Z" fill="rgba(52,32,86,.55)"/><path d="M220 224 Q242 204 264 224 Q242 236 220 224 Z" fill="rgba(52,32,86,.55)"/>`
+      + `<path d="M104 228 C 92 214, 86 198, 92 186" fill="none" stroke="rgba(255,190,214,.9)" stroke-width="3" stroke-linecap="round"/><path d="M296 228 C 308 214, 314 198, 308 186" fill="none" stroke="rgba(255,190,214,.9)" stroke-width="3" stroke-linecap="round"/>`
+      + `<circle cx="200" cy="198" r="5" fill="rgba(255,214,140,.95)"/>${shine('M118 216 C 126 198, 150 190, 172 194', 3, .8)}</g>`;
+    return svgWrap(back, mid, sparkles([[92,120,7],[326,120,6],[338,330,5],[300,400,4]]), '', extra);
+  },
+  inkwell(){
+    let barbs = '';
+    for (let i = 0; i < 9; i++){ const y = 104 + i * 15, w = 18 * Math.sin(Math.PI * Math.min(1, (y - 94) / 150)); barbs += `<path d="M262 ${y} L ${(262 - w).toFixed(1)} ${y + 11}" stroke="#fff" stroke-opacity=".4" stroke-width="1.1"/><path d="M262 ${y} L ${(262 + w).toFixed(1)} ${y + 11}" stroke="#fff" stroke-opacity=".4" stroke-width="1.1"/>`; }
+    const back = shadow(200,430,140,12) + glow(150,300,90,'#F7C2D6',.5) + glow(270,200,60,'#CDBDFF',.55);
+    const still = `<g transform="rotate(-7 160 330)"><rect x="64" y="262" width="196" height="136" rx="6" fill="rgba(255,252,246,.9)" stroke="#fff"/>`
+      + `<g fill="none" stroke="rgba(85,96,168,.5)" stroke-width="1.8" stroke-linecap="round"><path d="M84 292 c 10 -5, 20 5, 30 0 s 20 5, 30 0 s 20 5, 30 0 s 20 5, 30 0 s 14 4, 20 0"/><path d="M84 314 c 10 -5, 20 5, 30 0 s 20 5, 30 0 s 20 5, 30 0 s 20 5, 30 0"/><path d="M84 336 c 10 -5, 20 5, 30 0 s 20 5, 30 0 s 20 5, 30 0"/></g>`
+      + `<text x="230" y="380" text-anchor="end" font-family="Nanum Pen Script, Nanum Pen, Caveat, cursive" font-size="24" fill="rgba(85,96,168,.75)">F. W.</text></g>`;
+    const mid = gl('path d="M222 346 L222 300 Q222 282 240 282 L300 282 Q318 282 318 300 L318 346 Q318 364 300 364 L240 364 Q222 364 222 346 Z"','rgba(190,176,255,.36)')
+      + gl('rect x="248" y="262" width="44" height="22" rx="6"','rgba(255,214,190,.5)')
+      + `<ellipse cx="270" cy="300" rx="38" ry="8" fill="rgba(52,40,96,.5)"/>`
+      + shine('M232 300 L232 344', 3.5, .75)
+      + `<g transform="rotate(14 262 260)">${gl('path d="M262 84 C292 118,296 196,266 262 C246 206,238 132,262 84 Z"','rgba(255,206,226,.48)')}${barbs}<line x1="262" y1="92" x2="264" y2="276" stroke="#fff" stroke-opacity=".85" stroke-width="1.8"/></g>`;
+    return svgWrap(back, mid, sparkles([[92,140,7],[340,160,5],[336,360,5],[70,240,4]]), still);
+  },
+  quill(){
+    let barbs = '';
+    for (let i = 0; i < 11; i++){
+      const y = 132 + i * 19, cx = 190 + (y - 116) * 6 / 256, w = 26 * Math.sin(Math.PI * Math.min(1, (y - 110) / 230));
+      barbs += `<path d="M${cx.toFixed(1)} ${y} L ${(cx-w*.85).toFixed(1)} ${y+14}" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"/><path d="M${cx.toFixed(1)} ${y} L ${(cx+w*.85).toFixed(1)} ${y+14}" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"/>`;
+    }
+    const balusters = [0,1,2,3,4,5,6,7].map(i => gl(`rect x="${68 + i * 36}" y="350" width="12" height="44" rx="6"`,'rgba(200,184,255,.32)')).join('');
+    const back = glow(285,120,64,'#FFF0C0',.55) + glow(150,300,90,'#B3A2FF',.45)
+      + gl('path d="M285 62 A58 58 0 1 0 285 178 A74 74 0 0 1 285 62 Z"','rgba(255,238,196,.58)')
+      + shadow(200,442,150,9);
+    const still = gl('rect x="54" y="336" width="292" height="13" rx="6.5"','rgba(255,255,255,.22)') + balusters + gl('rect x="54" y="394" width="292" height="12" rx="6"','rgba(255,255,255,.22)')
+      + `<path class="ink" d="M280 328 C 252 312, 232 338, 204 322 S 152 314, 120 326" fill="none" stroke="rgba(255,182,206,.95)" stroke-width="2.6" stroke-linecap="round"/>`;
+    const mid = `<g transform="rotate(-38 190 230)">${gl('path d="M190 108 C232 150,238 252,196 332 C168 262,160 168,190 108 Z"','rgba(206,186,255,.45)')}${barbs}<line x1="190" y1="116" x2="196" y2="372" stroke="#fff" stroke-opacity=".85" stroke-width="2"/><path d="M192 332 L196 374 L200 332 Z" fill="rgba(70,50,110,.65)"/></g>`;
+    return svgWrap(back, mid, sparkles([[226,66,6],[344,206,5],[118,88,7],[76,200,4],[352,52,4]]), still);
+  },
+  blossom(){
+    const flower = (x,y,s,tint) => { let p = ''; for (let k = 0; k < 5; k++) p += `<ellipse cx="${x}" cy="${(y-10*s).toFixed(1)}" rx="${(9*s).toFixed(1)}" ry="${(12*s).toFixed(1)}" transform="rotate(${k*72} ${x} ${y})" fill="${tint}" stroke="#fff" stroke-opacity=".8" stroke-width="1"/>`; return p + `<circle cx="${x}" cy="${y}" r="${(4.5*s).toFixed(1)}" fill="rgba(255,196,110,.95)"/><circle cx="${x-3*s}" cy="${y-14*s}" r="${(2*s).toFixed(1)}" fill="#fff" fill-opacity=".85"/>`; };
+    const back = glow(200,230,115,'#FFBDD4',.5) + glow(120,150,55,'#FFF1F6',.6);
+    const still = glS('M30 392 C 110 340, 170 302, 222 240 C 262 192, 302 170, 372 150', 10, 'rgba(168,108,130,.5)')
+      + glS('M206 262 C 196 222, 204 192, 232 168', 6, 'rgba(168,108,130,.5)')
+      + glS('M300 176 C 312 206, 326 226, 352 238', 5, 'rgba(168,108,130,.5)');
+    const fl = [[118,338,1,0],[176,294,1.15,1],[226,236,1.2,0],[232,166,.95,1],[302,170,1.05,0],[350,238,.9,1],[74,366,.85,1]]
+      .map(([x,y,s,t]) => flower(x,y,s, t ? 'rgba(255,240,246,.72)' : 'rgba(255,200,220,.66)')).join('');
+    const petals = [[150,90],[250,70],[320,110],[90,150],[200,40]].map(([x,y],i) => `<ellipse class="petal" style="animation-delay:${(-i*1.6).toFixed(1)}s" cx="${x}" cy="${y}" rx="6" ry="4" fill="rgba(255,206,224,.85)" stroke="#fff" stroke-opacity=".8"/>`).join('');
+    return svgWrap(back, fl, petals + sparkles([[340,90,6],[60,240,5]]), still);
+  },
+  rose(){
+    const petals = [[0,-24,20,14],[ -20,-8,18,15],[20,-8,18,15],[-12,10,17,13],[12,10,17,13]]
+      .map(([dx,dy,rx,ry],i) => `<ellipse cx="${200+dx}" cy="${150+dy}" rx="${rx}" ry="${ry}" transform="rotate(${[-10,-35,35,-20,20][i]} ${200+dx} ${150+dy})" fill="rgba(236,96,130,.5)" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>`).join('');
+    const back = shadow(200,430,90,11) + glow(200,160,70,'#FF8FB0',.6) + glow(200,330,70,'#FFC9A6',.45);
+    const mid = glS('M200 262 C 196 230, 206 196, 200 168', 5, 'rgba(120,200,140,.6)')
+      + gl('path d="M201 224 C 222 206, 246 208, 256 218 C 236 226, 220 230, 201 224 Z"','rgba(120,200,140,.55)')
+      + gl('path d="M199 244 C 178 228, 154 230, 144 240 C 164 248, 180 250, 199 244 Z"','rgba(120,200,140,.55)')
+      + petals
+      + `<path d="M200 156 C 192 152, 192 142, 200 140 C 210 138, 214 150, 206 156 C 198 162, 188 154, 192 146" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linecap="round"/>`
+      + glow(200,148,16,'#FFD0DC',.6)
+      + gl('path d="M184 406 C 168 384, 174 334, 190 304 L190 262 C 190 254, 210 254, 210 262 L210 304 C 226 334, 232 384, 216 406 Z"','rgba(255,255,255,.14)')
+      + `<path d="M180 340 C 190 344, 210 344, 220 340" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/>`
+      + `<path d="M190 286 C 176 276, 168 292, 182 296 L190 290 M210 286 C 224 276, 232 292, 218 296 L210 290" fill="rgba(255,190,214,.6)" stroke="#fff" stroke-opacity=".7"/><path d="M194 290 L182 316 M206 290 L220 314" stroke="rgba(255,190,214,.9)" stroke-width="3" stroke-linecap="round"/>`
+      + shine('M192 312 C 186 340, 186 372, 192 394', 3, .7);
+    const front = `<ellipse class="petal" cx="246" cy="190" rx="7" ry="4.5" fill="rgba(236,96,130,.75)" stroke="#fff" stroke-opacity=".7"/>` + sparkles([[110,120,6],[300,110,5],[320,300,4],[80,300,4]]);
+    return svgWrap(back, mid, front);
+  },
+  window(){
+    const bird = (x,y,s,d) => `<g class="fly" style="animation-delay:${(-d).toFixed(1)}s"><g transform="translate(${x} ${y}) scale(${s})"><g class="bird" style="animation-delay:${(d*.3).toFixed(2)}s"><path d="M0 4 C -8 -6, -22 -12, -36 -8 C -24 -2, -12 4, -4 12 C -2 14, 2 14, 4 12 C 12 4, 24 -2, 36 -8 C 22 -12, 8 -6, 0 4 Z" fill="rgba(255,255,255,.78)" stroke="#fff" stroke-width="1"/></g></g></g>`;
+    const back = glow(200,220,100,'#FFCFAE',.5) + glow(272,140,60,'#C8B6FF',.5) + shadow(200,436,130,9);
+    const still = gl('path d="M290 196 L342 172 L342 412 L290 402 Z"','rgba(200,184,255,.32)')
+      + gl('path d="M110 402 L110 200 A90 90 0 0 1 290 200 L290 402 Z"','rgba(255,255,255,.1)')
+      + `<g stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round" fill="none"><path d="M200 112 V402"/><path d="M110 270 H290"/><path d="M110 336 H290"/></g>`
+      + glS('M110 402 L110 200 A90 90 0 0 1 290 200 L290 402', 10, 'rgba(210,190,255,.42)')
+      + gl('rect x="94" y="400" width="212" height="16" rx="5"','rgba(255,220,200,.48)');
+    const mid = bird(232,178,.9,0) + bird(294,128,1.1,2.6) + bird(348,84,1.3,5.1);
+    const fall = `<path class="petal" style="animation-delay:-2s" d="M150 110 C 158 100, 172 102, 174 112 C 166 120, 154 120, 150 110 Z" fill="rgba(255,204,110,.8)"/><path class="petal" style="animation-delay:-5.5s" d="M260 150 C 268 140, 282 142, 284 152 C 276 160, 264 160, 260 150 Z" fill="rgba(255,190,110,.75)"/>`;
+    return svgWrap(back, mid, fall + sparkles([[80,140,6],[350,250,5],[70,300,4]]), still);
+  },
+  envelope(){
+    const back = glow(200,270,100,'#FFB5CC',.5) + glow(200,190,60,'#FFF0D0',.6) + shadow(200,420,130,11);
+    const mid = gl('path d="M80 238 L200 146 L320 238 Z"','rgba(255,200,216,.38)')
+      + `<rect x="112" y="158" width="176" height="160" rx="6" fill="rgba(255,252,246,.92)" stroke="#fff"/>`
+      + `<g fill="none" stroke="rgba(85,96,168,.55)" stroke-width="2" stroke-linecap="round"><path d="M134 188 c 10 -6, 20 6, 30 0 s 20 6, 30 0 s 20 6, 30 0 s 20 6, 30 0"/><path d="M134 212 c 10 -6, 20 6, 30 0 s 20 6, 30 0 s 20 6, 30 0"/><path d="M134 236 c 10 -6, 20 6, 30 0 s 20 6, 30 0 s 20 6, 30 0 s 14 4, 20 0"/></g>`
+      + gl('rect x="80" y="232" width="240" height="150" rx="10"','rgba(255,188,208,.42)')
+      + `<path d="M80 240 L200 318 L320 240" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.5"/><g stroke="#fff" stroke-opacity=".4" stroke-width="1.2"><path d="M84 378 L178 302"/><path d="M316 378 L222 302"/></g>`
+      + `<circle cx="200" cy="318" r="17" fill="rgba(206,74,112,.82)"/><circle cx="200" cy="318" r="12" fill="none" stroke="#fff" stroke-opacity=".5"/><path d="M200 310 Q200 318 208 318 Q200 318 200 326 Q200 318 192 318 Q200 318 200 310Z" fill="#fff"/>`;
+    return svgWrap(back, mid, sparkles([[92,140,7],[316,120,6],[340,330,5],[64,320,5],[260,80,4]]));
+  },
+  openbook(){
+    const back = shadow(200,410,140,12) + glow(200,250,100,'#F7B8D0',.5) + glow(270,190,50,'#D6C8FF',.55);
+    const mid = gl('path d="M56 320 C 112 296, 166 300, 200 326 L200 184 C 166 160, 112 156, 56 182 Z"','rgba(255,255,255,.3)')
+      + gl('path d="M344 320 C 288 296, 234 300, 200 326 L200 184 C 234 160, 288 156, 344 182 Z"','rgba(255,240,248,.32)')
+      + `<g fill="none" stroke="rgba(85,96,168,.5)" stroke-width="1.6" stroke-linecap="round"><path d="M76 206 c 8 -4, 16 4, 24 0 s 16 4, 24 0 s 16 4, 24 0 s 16 4, 24 0"/><path d="M76 228 c 8 -4, 16 4, 24 0 s 16 4, 24 0 s 16 4, 24 0 s 16 4, 24 0"/><path d="M76 250 c 8 -4, 16 4, 24 0 s 16 4, 24 0 s 16 4, 24 0"/><path d="M76 272 c 8 -4, 16 4, 24 0 s 16 4, 24 0 s 16 4, 24 0 s 16 4, 24 0"/></g>`
+      + `<text x="272" y="212" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="19" fill="rgba(70,50,120,.65)">Chapter Two</text>`
+      + `<path d="M200 184 L200 326" stroke="#fff" stroke-opacity=".8" stroke-width="1.6"/>`
+      + `<path d="M196 320 L196 380 L203 370 L210 382 L210 322" fill="rgba(236,110,150,.7)" stroke="#fff" stroke-opacity=".7"/>`;
+    return svgWrap(back, mid, sparkles([[86,130,7],[330,124,6],[340,330,5],[62,320,4],[248,96,4]]));
+  },
+  lorgnette(){
+    const back = shadow(214,440,120,11) + glow(146,200,72,'#C9B6FF',.55) + glow(266,200,72,'#FFC2D6',.5);
+    const mid = gl('circle cx="146" cy="200" r="56"','rgba(220,210,255,.32)')
+      + gl('circle cx="266" cy="200" r="56"','rgba(255,214,228,.32)')
+      + `<text x="146" y="226" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="500" font-size="76" fill="rgba(70,50,120,.5)">?</text>`
+      + `<path d="M266 222 C 248 210, 240 200, 244 190 C 248 180, 262 179, 266 190 C 270 179, 284 180, 288 190 C 292 200, 284 210, 266 222 Z" fill="rgba(226,90,130,.55)" stroke="#fff" stroke-opacity=".7"/>`
+      + glS('M90 200 a56 56 0 1 0 112 0 a56 56 0 1 0 -112 0', 7, 'rgba(255,214,150,.62)')
+      + glS('M210 200 a56 56 0 1 0 112 0 a56 56 0 1 0 -112 0', 7, 'rgba(255,214,150,.62)')
+      + glS('M196 190 Q206 176 216 190', 5, 'rgba(255,214,150,.65)')
+      + glS('M304 242 C 318 296, 324 352, 338 418', 10, 'rgba(255,214,150,.62)')
+      + gl('circle cx="340" cy="426" r="10"','rgba(255,214,150,.72)')
+      + shine('M108 176 A 44 44 0 0 1 140 150', 4, .85) + shine('M228 176 A 44 44 0 0 1 260 150', 4, .85);
+    return svgWrap(back, mid, sparkles([[86,108,7],[332,108,6],[76,330,5],[206,372,4]]));
+  },
+  chalk(){
+    const back = shadow(200,452,150,10) + glow(200,300,110,'#9FDCBC',.5) + glow(290,180,55,'#D8C8FF',.55);
+    const still = glS('M58 378 L66 452', 8, 'rgba(255,214,190,.5)') + glS('M342 378 L334 452', 8, 'rgba(255,214,190,.5)')
+      + gl('path d="M62 252 L338 252 L382 360 L18 360 Z"','rgba(96,182,140,.42)')
+      + gl('path d="M18 360 L382 360 L382 380 L18 380 Z"','rgba(255,214,190,.48)')
+      + `<g font-family="Nanum Pen Script, Nanum Pen, Caveat, cursive" fill="rgba(255,255,255,.95)" text-anchor="middle"><text x="200" y="294" font-size="27" letter-spacing="2">w, y, t, m, i, c, n,</text><text x="200" y="334" font-size="30" letter-spacing="2">b, d, t, m, n, o, t</text></g>`
+      + `<g transform="rotate(-18 304 348)">${gl('rect x="282" y="341" width="46" height="12" rx="6"','rgba(255,255,255,.75)')}</g>`
+      + shine('M80 262 L 316 262', 2.5, .6);
+    const mid = glow(200,150,34,'#FFE9B0',.8)
+      + `<text x="200" y="176" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="500" font-size="76" fill="rgba(255,255,255,.92)">?</text>`;
+    return svgWrap(back, mid, sparkles([[96,120,7],[316,110,6],[350,220,4],[60,210,4]]), still);
+  },
+};
+
+/* =========================================================
+   PAGE BUILDERS
+   ========================================================= */
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function fmt(s){
+  let out = '', on = false;
+  esc(s).split('==').forEach((part, k) => { if (k) { out += on ? '</mark>' : '<mark class="hl">'; on = !on; } out += part; });
+  return out.replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
+}
+const folio = (i, side) => 2 * i + (side === 'left' ? 2 : 3);
+const arrowSVG = '<svg class="note-arrow" viewBox="0 0 40 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 45 C 10 41, 5 25, 13 6"/><path d="M7 13 L13 5 L19 12"/></svg>';
+
+function plate(art, sky, dark, extraClass = ''){
+  return `<div class="plate${dark ? ' dark' : ''}${extraClass ? ` ${extraClass}` : ''}" style="--s1:${sky[0]};--s2:${sky[1]};--s3:${sky[2]}">${ART[art]()}<div class="plate-gloss"></div></div>`;
+}
+function blockHTML(b){
+  if (b.gap) return '<p class="gap" aria-hidden="true">· · ·</p>';
+  const key = b.t.includes('==');
+  const verse = b.t.includes('\n');
+  const sp = b.sp ? `<span class="sp">${esc(b.sp)}${b.dir ? ` <span class="dir">(${esc(b.dir)})</span>` : ''}</span>` : '';
+  const num = b.num ? `<span class="vnum">${esc(b.num)}</span>` : '';
+  return `<p class="${key ? 'key' : 'ctx'}${verse ? ' verse' : ''}">${num}${sp}${fmt(b.t)}</p>`;
+}
+
+const quoteLine = t => t.startsWith('“') ? fmt(t) : '“' + fmt(t) + '”';
+const doodle = '<svg class="doodle" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 49 L45 18 L51 24 L21 55 L12 57 Z"/><path d="M41 22 L47 28"/><path d="M15 49 L21 55"/><path d="M5 62 C 15 58, 26 63, 37 58"/></svg>';
+const SPLIT = 6;
+const letterItems = (from, to) => CH.slice(from, to).map((c, k) => `<li style="--d:${k}"><span class="ll">${quoteLine(c.line)}</span><span class="ls">${esc(c.book)}</span></li>`).join('');
+
+function leftHTML(i){
+  if (i === 0) return `<section class="half left front dedication">
+    <header class="rh">Borrowed Lines</header>
+    <div class="page-body">
+      <svg class="orn" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M8 24 C 30 24, 40 14, 60 20 C 80 26, 90 16, 112 16"/><path d="M60 20 C 56 10, 62 4, 70 3 C 70 11, 66 17, 60 20 Z"/><path d="M60 20 C 52 16, 44 18, 42 24 C 50 26, 56 24, 60 20 Z"/><circle cx="14" cy="24" r="1.6" fill="currentColor"/><circle cx="106" cy="16" r="1.6" fill="currentColor"/></svg>
+      <p class="ded-1">For you,</p>
+      <p class="ded-2">in borrowed lines.</p>
+    </div>
+    <footer class="folio">${folio(i,'left')}</footer>
+  </section>`;
+  if (i === LETTER) return `<section class="half left letter">
+    <header class="rh">Borrowed Lines</header>
+    <div class="page-body">
+      <h2 class="fm-title">All the lines, together</h2>
+      <p class="letter-lede">Every line here was copied word for word from a real book. Read in order, they’re my letter to you.</p>
+      <p class="letter-dear">Dear you,</p>
+      <ol class="letter-lines">${letterItems(0, SPLIT)}</ol>
+    </div>
+    <footer class="folio">${folio(i,'left')}</footer>
+  </section>`;
+  if (i === LAST) return `<section class="half left after">
+    <header class="rh">Borrowed Lines</header>
+    <div class="page-body">
+      <figure class="plate-wrap">${plate('openbook', ['#E8E0FF','#F8DDEA','#FFEBD9'], false)}</figure>
+      <h2 class="fm-title">Afterword</h2>
+      <p>That’s the whole letter, every line of it borrowed.</p>
+      <p>Here is the only line I’ll write entirely by myself: I’d really like to get to know you, if you’d like that too.</p>
+      <p>But a book can’t tell me whether I get to be the hero of this story, or whether that place is already taken. Only you can.</p>
+      <p>So the last page is yours. If you’d like to answer, borrow a line too.</p>
+      <p class="sign">— the Borrower</p>
+    </div>
+    <footer class="folio">${folio(i,'left')}</footer>
+  </section>`;
+  const c = CH[i - 1];
+  return `<section class="half left plate-page">
+    <header class="rh">Borrowed Lines</header>
+    <div class="page-body">
+      <figure class="plate-wrap">${plate(c.art, c.sky, c.dark)}<figcaption><b>Plate ${ROMAN[i]}.</b> ${esc(c.caption)}</figcaption></figure>
+    </div>
+    <footer class="folio">${folio(i,'left')}</footer>
+  </section>`;
+}
+
+function rightHTML(i){
+  if (i === 0) return `<section class="half right front epi">
+      <header class="rh">Borrowed Lines</header>
+      <div class="page-body">
+        <blockquote class="epigraph"><p>“Whether I shall turn out to be the hero of my own life, or whether that station will be held by anybody else, these pages must show.”</p><footer>Charles Dickens, <cite>David Copperfield</cite></footer></blockquote>
+        <p class="turn-hint">Turn the page whenever you’re ready.</p>
+      </div>
+      <footer class="folio">${folio(i,'right')}</footer>
+      <button class="corner nudge" type="button" data-next aria-label="Turn the page"></button>
+    </section>`;
+  if (i === LETTER){
+    const items = CH.slice(SPLIT).map((c, k) => `<li style="--d:${k+SPLIT}"><span class="ll">${quoteLine(c.line)}</span><span class="ls">${esc(c.book)}</span></li>`).join('');
+    return `<section class="half right letter">
+      <header class="rh">Borrowed Lines</header>
+      <div class="page-body">
+        <ol class="letter-lines">${items}</ol>
+        <p class="letter-sign">— the Borrower</p>
+      </div>
+      <footer class="folio">${folio(i,'right')}</footer>
+      <button class="corner" type="button" data-next aria-label="Turn the page"></button>
+    </section>`;
+  }
+  if (i === LAST) return `<section class="half right reply">
+      <header class="rh">Your turn</header>
+      <div class="page-body" id="replyBody">${replyHTML()}</div>
+      <footer class="folio">${folio(i,'right')}</footer>
+    </section>`;
+  const c = CH[i - 1];
+  return `<section class="half right chapter">
+    <header class="rh">${esc(c.book)}</header>
+    <div class="page-body">
+      <div class="ch-head"><span class="ch-word">Chapter</span><span class="ch-num">${ROMAN[i]}</span></div>
+      <h2 class="ch-title">${esc(c.title)}</h2>
+      <blockquote class="line"><mark class="hl">${quoteLine(c.line)}</mark></blockquote>
+      <p class="src">${esc(c.author)}, <cite>${esc(c.book)}</cite> (${c.year})</p>
+      <aside class="note" aria-label="Margin note">${arrowSVG}<span>${esc(c.note)}</span></aside>
+      <div class="excerpt">
+        <p class="scene"><b>In the book.</b> ${esc(c.scene)}</p>
+        <div class="passage">${c.blocks.map(blockHTML).join('')}</div>
+        <p class="where">${esc(c.where)}${c.trans ? `. ${esc(c.trans)}` : ''}</p>
+      </div>
+    </div>
+    <footer class="folio">${folio(i,'right')}</footer>
+    <button class="corner" type="button" data-next aria-label="Turn the page"></button>
+  </section>`;
+}
+
+const PICKS = {
+  free:  {q:'I am not.', who:'Elizabeth Bennet', book:'Pride and Prejudice', gloss:'My heart isn’t taken, and you may write back.'},
+  taken: {q:'I love him; all is said.', who:'Roxane', book:'Cyrano de Bergerac', gloss:'My heart already belongs to someone.'},
+  fly:   {q:'Stray birds of summer come to my window to sing and fly away.', who:'Rabindranath Tagore', book:'Stray Birds', gloss:'Thank you, but let the bird fly on.'}
+};
+const cardHTML = (key, chosen) => { const p = PICKS[key]; return `<button type="button" class="acard${chosen ? ' chosen' : ''}" data-pick="${key}"${chosen ? ' aria-pressed="true" tabindex="-1"' : ''}><span class="aq"><mark class="hl">“${esc(p.q)}”</mark></span><span class="aa">${esc(p.who)}, <cite>${esc(p.book)}</cite></span><span class="ag">${esc(p.gloss)}</span></button>`; };
+
+function replyHTML(){
+  if (form.sent) return sentHTML();
+  if (!form.pick) return `<h2 class="fm-title">Your turn</h2>
+    <p class="reply-lede">Borrow a line to answer, if you like. Choose the one that’s true.</p>
+    <div class="acards">${cardHTML('free')}${cardHTML('taken')}${cardHTML('fly')}</div>
+    <p class="own-row"><button type="button" class="own-link" data-pick="own">Or say something else, in your own words</button></p>
+    <p class="alt">Whichever you choose, it comes only to me.</p>`;
+  if (form.pick === 'own') return `<h2 class="fm-title">In your own words</h2>
+    <p class="resp-hand own-note">It doesn’t have to be anyone’s line. Whatever you write yourself will mean more than all of these.</p>
+    <form id="replyForm" class="reply-form" novalidate>
+      <label class="field"><span>Your words</span><textarea name="message" rows="5" placeholder="Anything at all">${esc(form.message)}</textarea></label>
+      <label class="field"><span>Where should I write back? <i>(optional)</i></span><input name="contact" type="text" autocomplete="email" placeholder="An email address, or just reply to the email this came in" value="${esc(form.contact)}"></label>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-actions"><button type="submit" class="send">Send it</button><button type="button" class="linkish" data-pick="">Back to the borrowed lines</button></div>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>`;
+  const response = {
+    free: `<div class="resp"><p class="resp-q">“Lady Catherine seemed pleased.”</p><p class="resp-src"><cite>Pride and Prejudice</cite>, Chapter 56</p><p class="resp-hand">So, I confess, am I.</p></div>`,
+    taken: `<div class="resp"><p class="resp-hand">Then I’m truly glad for you both. Whoever they are, they’re lucky. Thank you for telling me.</p></div>`,
+    fly: `<div class="resp"><p class="resp-hand">Of course. Thank you for reading all the way to the end. That alone made this worth it.</p></div>`
+  }[form.pick];
+  const contact = form.pick === 'free' ? `<label class="field"><span>Where should I write back? <i>(optional)</i></span><input name="contact" type="text" autocomplete="email" placeholder="An email address, or just reply to the email this came in" value="${esc(form.contact)}"></label>` : '';
+  return `<h2 class="fm-title">Your turn</h2>
+    <div class="acards one">${cardHTML(form.pick, true)}</div>
+    ${response}
+    <form id="replyForm" class="reply-form" novalidate>
+      <label class="field"><span>${form.pick === 'free' ? 'A few words of your own' : 'Anything you’d like to add'} <i>(optional)</i></span><textarea name="message" rows="3" placeholder="Entirely up to you">${esc(form.message)}</textarea></label>
+      ${contact}
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-actions"><button type="submit" class="send">Send your line</button><button type="button" class="linkish" data-pick="">Choose a different line</button></div>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>`;
+}
+
+function sentHTML(){
+  const seal = '<svg class="seal" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="8" y="18" width="48" height="32" rx="6" fill="rgba(246,185,205,.35)" stroke="#A9507A" stroke-width="1.6"/><path d="M9 21 L32 37 L55 21" stroke="#A9507A" stroke-width="1.6" stroke-linejoin="round"/><circle class="wax" cx="32" cy="37" r="7" fill="#C2577F"/><path d="M32 32.5 Q32 37 36.5 37 Q32 37 32 41.5 Q32 37 27.5 37 Q32 37 32 32.5Z" fill="#fff"/></svg>';
+  const orn = '<svg class="fin-orn" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M8 24 C 30 24, 40 14, 60 20 C 80 26, 90 16, 112 16"/><path d="M60 20 C 56 10, 62 4, 70 3 C 70 11, 66 17, 60 20 Z"/><path d="M60 20 C 52 16, 44 18, 42 24 C 50 26, 56 24, 60 20 Z"/></svg>';
+  if (form.pick === 'free') return `<div class="sent">${seal}<h2 class="fm-title">Sent.</h2>
+    <p>Thank you. Truly.</p><p>I’ll write back soon, and this time I’ll sign it with my real name.</p>
+    ${form.contact ? '' : '<p class="ps">You can also reply to the email this link came in, whenever you like.</p>'}
+    <div class="fin">${orn}<span class="fin-wrap"><span class="fin-end">The End</span><span class="fin-strike" aria-hidden="true"></span><span class="fin-two">Chapter Two</span></span></div></div>`;
+  if (form.pick === 'own') return `<div class="sent">${seal}<h2 class="fm-title">Sent.</h2>
+    <p>Thank you. I’ll read every word, probably more than once.</p>
+    ${form.contact ? '' : '<p class="ps">You can also reply to the email this link came in, whenever you like.</p>'}
+    <div class="fin">${orn}</div></div>`;
+  if (form.pick === 'taken') return `<div class="sent">${seal}<h2 class="fm-title">Sent.</h2>
+    <p>Thank you for telling me, and for reading all the way to the end.</p><p>Wishing you both every happiness. As promised, this is where I step aside.</p>
+    <div class="fin">${orn}<span class="fin-wrap"><span class="fin-end">The End</span></span></div></div>`;
+  return `<div class="sent">${seal}<h2 class="fm-title">Sent.</h2>
+    <p>Thank you for reading all the way to the end.</p><p>The stray bird flies on, happily, and won’t be back. I hope the rest of your week is lovely.</p>
+    <svg class="flyaway" viewBox="0 0 80 40" aria-hidden="true"><path d="M40 22 C 32 12, 18 8, 4 12 C 16 16, 28 22, 36 30 C 38 32, 42 32, 44 30 C 52 22, 64 16, 76 12 C 62 8, 48 12, 40 22 Z" fill="#7B62C4" fill-opacity=".75"/></svg>
+    <div class="fin">${orn}<span class="fin-wrap"><span class="fin-end">The End</span></span></div></div>`;
+}
+
+/* =========================================================
+   ENGINE
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const cover = $('#cover'), reader = $('#reader'), book = $('#book'), sheet = $('#sheet'), stage = $('#stage');
+const prevBtn = $('#prev'), nextBtn = $('#next'), plabel = $('#plabel'), pfill = $('#pfill'), live = $('#live');
+const mqWide = matchMedia('(min-width: 900px) and (min-height: 560px)');
+const mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
+let idx = 0, busy = false;
+
+if (CONFIG.READER_NAME.trim()) $('#coverFor').textContent = 'for ' + CONFIG.READER_NAME.trim();
+
+const make = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+function cloneClean(node){
+  const c = node.cloneNode(true);
+  [c, ...c.querySelectorAll('[id],[name]')].forEach(n => { n.removeAttribute('id'); n.removeAttribute('name'); });
+  c.setAttribute('aria-hidden', 'true'); c.inert = true;
+  return c;
+}
+function activate(nodes){ requestAnimationFrame(() => requestAnimationFrame(() => nodes.forEach(n => n.classList.add('is-active')))); }
+function markOverflow(){ sheet.querySelectorAll('.page-body').forEach(b => b.classList.toggle('more', mqWide.matches && b.scrollHeight > b.clientHeight + 4 && b.scrollTop + b.clientHeight < b.scrollHeight - 4)); }
+function labelFor(i){ return i === 0 ? 'For you' : i === LETTER ? 'The whole letter' : i === LAST ? 'Afterword' : `Chapter ${ROMAN[i]} of ${ROMAN[CH.length]}`; }
+function updateNav(){
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = idx === TOTAL - 1;
+  plabel.textContent = labelFor(idx);
+  pfill.style.width = (idx / (TOTAL - 1) * 100) + '%';
+}
+function done(to, kids){
+  idx = to; busy = false;
+  activate(kids); updateNav();
+  live.textContent = to > 0 && to < LETTER ? `Chapter ${ROMAN[to]}: ${CH[to - 1].title}. From ${CH[to - 1].book}.` : labelFor(to);
+  setTimeout(markOverflow, 60);
+}
+function face(cls){ const f = document.createElement('div'); f.className = 'leaf-face ' + cls; const s = document.createElement('i'); s.className = 'shade'; f.append(s); return f; }
+const finish = (p, fn) => p.then(fn, fn);
+
+function turnWide(to, fwd){
+  const [oldL, oldR] = sheet.children;
+  const newL = make(leftHTML(to)), newR = make(rightHTML(to));
+  const leaf = document.createElement('div'); leaf.className = 'leaf';
+  const front = face('leaf-front'), back = face('leaf-back');
+  if (fwd){ front.prepend(cloneClean(oldR)); back.prepend(cloneClean(newL)); }
+  else { front.prepend(cloneClean(newR)); back.prepend(cloneClean(oldL)); leaf.style.transform = 'rotateY(-180deg)'; }
+  leaf.append(front, back); book.append(leaf);
+  if (fwd) oldR.replaceWith(newR); else oldL.replaceWith(newL);
+  const opts = {duration: 1000, easing: 'cubic-bezier(.42,.02,.24,1)', fill: 'forwards'};
+  const a = leaf.animate([{transform: `rotateY(${fwd ? 0 : -180}deg)`}, {transform: `rotateY(${fwd ? -180 : 0}deg)`}], opts);
+  front.querySelector('.shade').animate(fwd ? [{opacity: 0}, {opacity: 1}] : [{opacity: 1}, {opacity: 0}], opts);
+  back.querySelector('.shade').animate(fwd ? [{opacity: 1}, {opacity: 0}] : [{opacity: 0}, {opacity: 1}], opts);
+  finish(a.finished, () => { if (fwd) oldL.replaceWith(newL); else oldR.replaceWith(newR); leaf.remove(); done(to, [newL, newR]); });
+}
+function turnNarrow(to, fwd){
+  const kids = [make(leftHTML(to)), make(rightHTML(to))];
+  const leaf = document.createElement('div'); leaf.className = 'leaf m';
+  const front = face('leaf-front'), back = face('leaf-back');
+  leaf.append(front, back);
+  if (fwd){
+    const snap = cloneClean(sheet), st = sheet.scrollTop;
+    front.prepend(snap); book.append(leaf); snap.scrollTop = st;
+    sheet.replaceChildren(...kids); sheet.scrollTop = 0;
+  } else {
+    const tmp = cloneClean(sheet); tmp.replaceChildren(...kids.map(cloneClean));
+    front.prepend(tmp); leaf.style.transform = 'rotateY(-170deg)'; leaf.style.opacity = '0'; book.append(leaf);
+  }
+  const kf = [{transform: 'rotateY(0deg)', opacity: 1, offset: 0}, {transform: 'rotateY(-115deg)', opacity: 1, offset: .72}, {transform: 'rotateY(-170deg)', opacity: 0, offset: 1}];
+  const frames = fwd ? kf : kf.slice().reverse().map(k => ({...k, offset: 1 - k.offset}));
+  const opts = {duration: 760, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'forwards'};
+  const a = leaf.animate(frames, opts);
+  front.querySelector('.shade').animate(fwd ? [{opacity: 0}, {opacity: 1}] : [{opacity: 1}, {opacity: 0}], opts);
+  finish(a.finished, () => { if (!fwd){ sheet.replaceChildren(...kids); sheet.scrollTop = 0; } leaf.remove(); done(to, kids); });
+}
+function turnFade(to){
+  const kids = [make(leftHTML(to)), make(rightHTML(to))];
+  sheet.replaceChildren(...kids); sheet.scrollTop = 0; done(to, kids);
+}
+function go(to){
+  if (busy || to < 0 || to >= TOTAL || to === idx) return;
+  busy = true;
+  if (mqReduce.matches) return turnFade(to);
+  if (mqWide.matches) return turnWide(to, to > idx);
+  return turnNarrow(to, to > idx);
+}
+
+/* first render */
+(function init(){
+  const kids = [make(leftHTML(0)), make(rightHTML(0))];
+  sheet.replaceChildren(...kids);
+  updateNav();
+})();
+
+/* ---------- cover ---------- */
+const b3 = $('#book3d');
+let opened = false;
+function openBook(){
+  if (opened) return; opened = true;
+  const reveal = () => {
+    cover.classList.add('gone'); cover.setAttribute('aria-hidden', 'true');
+    reader.classList.add('on'); reader.removeAttribute('aria-hidden');
+    activate([...sheet.children]); setTimeout(markOverflow, 300);
+    setTimeout(() => nextBtn.focus({preventScroll: true}), 700);
+  };
+  if (mqReduce.matches) return reveal();
+  b3.style.removeProperty('--rx'); b3.style.removeProperty('--ry');
+  cover.classList.add('opening');
+  setTimeout(reveal, 1450);
+}
+$('#openBtn').addEventListener('click', openBook);
+b3.addEventListener('click', openBook);
+window.addEventListener('pointermove', e => {
+  if (opened || e.pointerType !== 'mouse') return;
+  const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+  b3.style.setProperty('--ry', (26 + x * 22).toFixed(1) + 'deg');
+  b3.style.setProperty('--rx', (10 - y * 12).toFixed(1) + 'deg');
+});
+
+/* ---------- navigation ---------- */
+prevBtn.addEventListener('click', () => go(idx - 1));
+nextBtn.addEventListener('click', () => go(idx + 1));
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-goto]'); if (g) return go(+g.dataset.goto);
+  if (e.target.closest('[data-next]')) go(idx + 1);
+});
+document.addEventListener('keydown', e => {
+  if (!opened){ if (e.key === 'Enter' && document.activeElement === document.body) openBook(); return; }
+  if (e.target.closest('input, textarea')) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); go(idx + 1); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); go(idx - 1); }
+});
+let tx = 0, ty = 0, tt = 0, track = false;
+stage.addEventListener('touchstart', e => {
+  if (e.touches.length !== 1 || e.target.closest('input, textarea, select')) { track = false; return; }
+  track = true; tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now();
+}, {passive: true});
+stage.addEventListener('touchend', e => {
+  if (!track) return; track = false;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - tt < 900) go(idx + (dx < 0 ? 1 : -1));
+}, {passive: true});
+sheet.addEventListener('scroll', () => markOverflow(), {passive: true, capture: true});
+addEventListener('resize', () => setTimeout(markOverflow, 100));
+
+/* plate parallax (mouse) */
+stage.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  sheet.querySelectorAll('.plate').forEach(p => {
+    const r = p.getBoundingClientRect();
+    const mx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2 + 200)));
+    const my = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2 + 200)));
+    p.style.setProperty('--mx', mx.toFixed(3)); p.style.setProperty('--my', my.toFixed(3));
+  });
+});
+stage.addEventListener('pointerleave', () => sheet.querySelectorAll('.plate').forEach(p => { p.style.setProperty('--mx', 0); p.style.setProperty('--my', 0); }));
+
+/* ---------- reply ---------- */
+function paintReply(){
+  const body = document.getElementById('replyBody'); if (!body) return;
+  body.animate([{opacity: 1}, {opacity: 0}], {duration: 180}).finished.then(() => {
+    body.innerHTML = replyHTML(); body.scrollTop = 0;
+    body.animate([{opacity: 0, transform: 'translateY(6px)'}, {opacity: 1, transform: 'none'}], {duration: 420, easing: 'ease-out'});
+    requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('is-active')));
+    const first = body.querySelector('.acard:not(.chosen), textarea'); if (first && first.focus) first.focus({preventScroll: true});
+  });
+}
+document.addEventListener('click', e => {
+  const p = e.target.closest('[data-pick]'); if (!p || p.classList.contains('chosen')) return;
+  form.pick = p.dataset.pick; paintReply();
+});
+document.addEventListener('input', e => { const f = e.target.form; if (f && f.id === 'replyForm' && (e.target.name === 'message' || e.target.name === 'contact')){ form[e.target.name] = e.target.value; const st = f.querySelector('.status'); if (st) st.textContent = ''; } });
+document.addEventListener('submit', async e => {
+  const f = e.target; if (f.id !== 'replyForm') return;
+  e.preventDefault();
+  const status = f.querySelector('.status'), btn = f.querySelector('.send');
+  if (f.elements.botcheck && f.elements.botcheck.checked) return;
+  if (!CONFIG.WEB3FORMS_KEY || /^YOUR_/.test(CONFIG.WEB3FORMS_KEY)){ status.textContent = 'This form isn’t connected yet. (For the sender: add your Web3Forms key at the top of the file.)'; return; }
+  const own = form.pick === 'own';
+  if (own && !(form.message || '').trim()){ status.textContent = 'Write a few words first, or go back and borrow a line.'; return; }
+  const p = own ? {q:'', who:'', book:'', gloss:''} : PICKS[form.pick]; if (!p) return;
+  const data = own ? {'Her own words': form.message.trim(), 'Where to write back': (form.contact || '').trim() || '(reply to the email)'} : {'The line she chose': `“${p.q}” (${p.who}, ${p.book})`, 'What it means': p.gloss, 'Her own words': (form.message || '').trim() || '(none)'};
+  if (!own && form.pick === 'free') data['Where to write back'] = (form.contact || '').trim() || '(reply to the email)';
+  const subject = {free: '💌 She borrowed a line: “I am not.”', taken: 'She borrowed a line: “I love him; all is said.”', fly: 'She borrowed a line: the stray bird', own: '💌 She wrote back in her own words'}[form.pick];
+  btn.disabled = true; btn.textContent = 'Sending…'; status.textContent = '';
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+      body: JSON.stringify(Object.assign({access_key: CONFIG.WEB3FORMS_KEY, subject, from_name: 'Borrowed Lines', botcheck: ''}, data))
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.success) throw new Error(json.message || res.status);
+    form.sent = true; paintReply();
+  } catch (err) {
+    btn.disabled = false; btn.textContent = own ? 'Send it' : 'Send your line';
+    status.textContent = 'That didn’t go through. Check your connection and try again, or simply reply to the email this link came in.';
+  }
+});
+})();
+</script>
+</body>
+</html>
+
